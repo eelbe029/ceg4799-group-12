@@ -1,12 +1,17 @@
 # Volet reseau - Phase 1 (R1-R4, essais T1-T3)
 
-Banc : Labsetup du « Firewall Exploration Lab » de SEED (docker-compose.yml
-fourni par l'assistant). Hotes : hostA 10.9.0.5; host1-3 192.168.60.5-7;
-routeur seed-router 10.9.0.11 / 192.168.60.11 (pare-feu, chaine FORWARD).
+Banc : `Labsetup/`, copie non modifiee du Labsetup du « Firewall Exploration
+Lab » de SEED (source : https://seedsecuritylabs.org/Labs_20.04/Files/Firewall/Labsetup.zip,
+indique par l'assistant; seuls docker-compose.yml, router/ et volumes/ sont
+repris). Hotes : hostA 10.9.0.5; host1-3 192.168.60.5-7; routeur seed-router
+10.9.0.11 / 192.168.60.11 (pare-feu, chaine FORWARD).
 
-## Demarrer le banc (VM SEED)
+## Demarrer / arreter le banc (VM SEED, depuis ce dossier)
 ```bash
-cd ~/Labsetup && dcbuild && dcup -d && dockps
+cd Labsetup && dcbuild && dcup -d && dockps && cd ..
+```
+```bash
+cd Labsetup && dcdown && cd ..
 ```
 
 ## Lancer le volet reseau (depuis ce dossier)
@@ -21,6 +26,7 @@ ou avec ICMP et telnet autorises de 10.9.0.0/24 vers 192.168.60.0/24.
 
 | Chemin | Contenu | Exigence |
 |---|---|---|
+| `Labsetup/` | Banc SEED (docker-compose.yml, image du routeur) | R1 |
 | `bench.env` | Noms des conteneurs, adresses, plage d'usurpation | - |
 | `scripts/lib.sh` | Verifie que le banc tourne; trouve la patte interne du routeur | - |
 | `scripts/r1_captures.sh` | 3 captures, 3 filtres BPF (protocole, hote, sous-reseau) + verification | R1 / T1 |

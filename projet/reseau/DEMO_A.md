@@ -1,7 +1,7 @@
 # Demo phase 1 - partie A (T1 + T3), environ 3 minutes
 
-Avant la seance : `cd ~/Labsetup && dcup -d`, captures R1/R3 deja produites et
-poussees, deux terminaux ouverts dans `projet/reseau`.
+Avant la seance : `cd ~/lab1/projet/reseau/Labsetup && dcup -d`, captures R1/R3
+deja produites et poussees, deux terminaux ouverts dans `~/lab1/projet/reseau`.
 
 ## T1 - Capture filtree relue dans Wireshark (environ 1 min 30)
 1. Terminal 1, trouver la patte interne du routeur puis capturer :
