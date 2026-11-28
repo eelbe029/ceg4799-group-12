@@ -1,0 +1,6 @@
+# 2026-11-28T16:15:12-05:00
+normal 1 : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (524 ms)
+normal 2 : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (578 ms)
+normal 3 : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (521 ms)
+normal 4 : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (423 ms)
+normal 5 : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (471 ms)

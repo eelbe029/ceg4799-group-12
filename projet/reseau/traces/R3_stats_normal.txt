@@ -1,0 +1,13 @@
+Fichier            : /home/seed/lab1/projet/reseau/captures/R3_normal.pcap
+Paquets            : 29   duree : 11.574 s
+Premier / dernier  : 1795900513.023932 / 1795900524.597873
+Protocoles         : TCP=29
+Drapeaux TCP       : ACK (sans SYN)=12, SYN=5, SYN-ACK=5, FIN=5, RST=2
+Sources SYN dist.  : 1
+SYN uniques        : 5   retransmissions (meme src,port,seq) : 0
+Ports dest. max/src: 1
+Pic SYN/s          : 1
+Ratio SYN-ACK/SYN  : 1.00   ACK sans SYN : 12
+Top 5 flux         :
+      17  10.9.0.5 -> 192.168.60.5
+      12  192.168.60.5 -> 10.9.0.5

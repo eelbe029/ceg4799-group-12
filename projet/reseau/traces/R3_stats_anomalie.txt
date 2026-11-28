@@ -1,0 +1,16 @@
+Fichier            : /home/seed/lab1/projet/reseau/captures/R3_anomalie.pcap
+Paquets            : 3446   duree : 32.215 s
+Premier / dernier  : 1795900538.981900 / 1795900571.197163
+Protocoles         : TCP=3446
+Drapeaux TCP       : SYN-ACK=1936, SYN=1502, ACK (sans SYN)=5, FIN=2, RST=1
+Sources SYN dist.  : 152
+SYN uniques        : 1502   retransmissions (meme src,port,seq) : 0
+Ports dest. max/src: 1
+Pic SYN/s          : 618
+Ratio SYN-ACK/SYN  : 1.29   ACK sans SYN : 5
+Top 5 flux         :
+      28  192.168.60.5 -> 10.9.0.185
+      26  192.168.60.5 -> 10.9.0.176
+      26  192.168.60.5 -> 10.9.0.164
+      24  192.168.60.5 -> 10.9.0.139
+      24  192.168.60.5 -> 10.9.0.213
