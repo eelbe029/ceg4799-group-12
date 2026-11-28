@@ -1,0 +1,12 @@
+# R4 - Regle de detection de l'anomalie etudiee en R3 (SYN flood vers telnet).
+# Type : detection PAR ANOMALIE (seuil de debit), pas par signature : un SYN
+# isole est legitime; c'est le volume par destination qui est anormal.
+#
+# Logique : alerte quand une meme destination du reseau interne recoit plus de
+# 20 SYN (sans ACK) sur le port 23 en 1 seconde. detection_filter ne declenche
+# qu'a partir du 21e paquet dans la fenetre -> une connexion normale (1 SYN,
+# eventuellement 2-3 retransmissions) ne declenche jamais.
+#
+# Suivi par destination (by_dst) et non par source : les sources sont usurpees
+# et changent a chaque paquet, un suivi by_src ne verrait jamais le seuil.
+alert tcp any any -> $HOME_NET 23 (msg:"R4 SYN flood vers telnet (seuil 20 SYN/s par destination)"; flow:stateless; flags:S,12; detection_filter:track by_dst, count 20, seconds 1; classtype:attempted-dos; sid:1000401; rev:1;)
