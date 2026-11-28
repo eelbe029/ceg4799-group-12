@@ -4,3 +4,5 @@
 *.conf text eol=lf
 *.env text eol=lf
 *.pcap binary
+*.yml text eol=lf
+Dockerfile text eol=lf

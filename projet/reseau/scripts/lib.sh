@@ -5,7 +5,7 @@ source "$HERE/bench.env"
 # Verifie que le banc tourne avant de commencer.
 for c in "$HOST_A" "$ROUTER" "$HOST_1"; do
   docker inspect -f '{{.State.Running}}' "$c" 2>/dev/null | grep -q true \
-    || { echo "Conteneur $c absent : lancer « dcbuild » puis « dcup -d » dans Labsetup." >&2; exit 1; }
+    || { echo "Conteneur $c absent : lancer « cd $HERE/Labsetup && dcbuild && dcup -d »." >&2; exit 1; }
 done
 
 # Patte interne du routeur (celle qui porte 192.168.60.11), ex. eth1.
