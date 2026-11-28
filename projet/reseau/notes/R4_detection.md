@@ -20,11 +20,19 @@ alert tcp any any -> $HOME_NET 23 (msg:"R4 SYN flood vers telnet (seuil 20 SYN/s
 SYN legitime; seul le volume est anormal. On compare a un profil « normal »
 (capture temoin : __ SYN/s au maximum).
 
-## Resultat (a remplir depuis `traces/T3_snort.txt`)
-| Capture | Alertes sid 1000401 | Attendu |
-|---|---|---|
-| `R3_anomalie.pcap` | __ | >= 1 |
-| `R3_normal.pcap` | __ | 0 |
+## Resultat (`traces/T3_snort.txt`, Snort 2.9.7.0, 28 nov. 2026 16 h 27)
+| Capture | Alertes sid 1000401 | Attendu | Verdict |
+|---|---|---|---|
+| `R3_anomalie.pcap` (1502 SYN, pic 618/s) | 1464 | >= 1 | OK |
+| `R3_normal.pcap` (5 SYN, max 1/s) | 0 | 0 | OK |
+
+- Premiere alerte a 16:15:39.022, environ 40 ms apres le debut de la capture
+  (premier paquet a 16:15:38.982) : la rafale est detectee des le 21e SYN.
+- 1464 alertes pour 1502 SYN : `detection_filter` alerte sur CHAQUE paquet au-dela
+  du seuil. En exploitation, ce volume noierait l'analyste; on ajouterait un
+  `event_filter` (ex. `type limit, track by_dst, count 1, seconds 60`) pour ne
+  garder qu'une alerte par minute et par cible. Non applique ici pour garder la
+  regle simple et le rejeu lisible.
 
 ## Faux positifs et faux negatifs
 - **Faux positifs** : un serveur tres sollicite (pic legitime, plusieurs clients
