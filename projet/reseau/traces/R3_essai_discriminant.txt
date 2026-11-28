@@ -1,0 +1,18 @@
+# 2026-11-28T16:15:34-05:00   interface de capture : seed-router:eth1
+sysctl host1 : tcp_syncookies=1 tcp_max_syn_backlog=256
+SYN_RECV sur host1 avant   : 0
+SYN_RECV sur host1 pendant : 128
+pendant la rafale : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (785 ms)
+
+-- Les sources existent-elles? (table ARP du routeur, cote externe)
+Voisins 10.9.0.x FAILED/INCOMPLETE : 151
+Voisins 10.9.0.x REACHABLE/STALE   : 2
+ping 10.9.0.100 depuis le routeur : aucune reponse
+ping 10.9.0.175 depuis le routeur : aucune reponse
+ping 10.9.0.250 depuis le routeur : aucune reponse
+
+-- Message du noyau (journal partage avec la VM)
+[  498.231255] TCP: request_sock_TCP: Possible SYN flooding on port 23. Sending cookies.  Check SNMP counters.
+
+SYN_RECV sur host1 apres   : 54
+apres la rafale : connexion 10.9.0.5 -> 192.168.60.5:23 = OK (710 ms)

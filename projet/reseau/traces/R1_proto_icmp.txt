@@ -1,0 +1,21 @@
+# 2026-11-28T16:12:19-05:00  routeur=seed-router interface=eth1
+$ docksh seed-router
+# tcpdump -n -i eth1 -w /tmp/R1_proto_icmp.pcap 'icmp'
+# tcpdump -n -r /tmp/R1_proto_icmp.pcap
+reading from file /home/seed/lab1/projet/reseau/captures/R1_proto_icmp.pcap, link-type EN10MB (Ethernet)
+16:11:59.919042 IP 10.9.0.5 > 192.168.60.5: ICMP echo request, id 23, seq 1, length 64
+16:11:59.919163 IP 192.168.60.5 > 10.9.0.5: ICMP echo reply, id 23, seq 1, length 64
+16:12:00.929115 IP 10.9.0.5 > 192.168.60.5: ICMP echo request, id 23, seq 2, length 64
+16:12:00.929193 IP 192.168.60.5 > 10.9.0.5: ICMP echo reply, id 23, seq 2, length 64
+16:12:01.949591 IP 10.9.0.5 > 192.168.60.5: ICMP echo request, id 23, seq 3, length 64
+16:12:01.949628 IP 192.168.60.5 > 10.9.0.5: ICMP echo reply, id 23, seq 3, length 64
+16:12:02.283755 IP 10.9.0.5 > 192.168.60.6: ICMP echo request, id 29, seq 1, length 64
+16:12:02.283755 IP 192.168.60.6 > 10.9.0.5: ICMP echo reply, id 29, seq 1, length 64
+16:12:03.294519 IP 10.9.0.5 > 192.168.60.6: ICMP echo request, id 29, seq 2, length 64
+16:12:03.294550 IP 192.168.60.6 > 10.9.0.5: ICMP echo reply, id 29, seq 2, length 64
+16:12:04.358567 IP 10.9.0.5 > 192.168.60.6: ICMP echo request, id 29, seq 3, length 64
+16:12:04.358567 IP 192.168.60.6 > 10.9.0.5: ICMP echo reply, id 29, seq 3, length 64
+16:12:05.696244 IP 192.168.60.5 > 192.168.60.11: ICMP echo request, id 25, seq 1, length 64
+16:12:05.696397 IP 192.168.60.11 > 192.168.60.5: ICMP echo reply, id 25, seq 1, length 64
+16:12:06.698272 IP 192.168.60.5 > 192.168.60.11: ICMP echo request, id 25, seq 2, length 64
+16:12:06.698293 IP 192.168.60.11 > 192.168.60.5: ICMP echo reply, id 25, seq 2, length 64

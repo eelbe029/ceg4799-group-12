@@ -1,0 +1,20 @@
+# 2026-11-28T16:13:00-05:00  routeur=seed-router interface=eth1
+$ docksh seed-router
+# tcpdump -n -i eth1 -w /tmp/R1_sousres_int.pcap 'net 192.168.60.0/24 and not icmp'
+# tcpdump -n -r /tmp/R1_sousres_int.pcap
+reading from file /home/seed/lab1/projet/reseau/captures/R1_sousres_int.pcap, link-type EN10MB (Ethernet)
+16:12:46.586080 IP 10.9.0.5.33494 > 192.168.60.5.23: Flags [S], seq 2013672327, win 64240, options [mss 1460,sackOK,TS val 416585866 ecr 0,nop,wscale 7], length 0
+16:12:46.586080 IP 192.168.60.5.23 > 10.9.0.5.33494: Flags [S.], seq 2367730354, ack 2013672328, win 65160, options [mss 1460,sackOK,TS val 3184612620 ecr 416585866,nop,wscale 7], length 0
+16:12:46.586080 IP 10.9.0.5.33494 > 192.168.60.5.23: Flags [.], ack 1, win 502, options [nop,nop,TS val 416585866 ecr 3184612620], length 0
+16:12:46.586080 IP 10.9.0.5.33494 > 192.168.60.5.23: Flags [F.], seq 1, ack 1, win 502, options [nop,nop,TS val 416585866 ecr 3184612620], length 0
+16:12:46.590081 IP 192.168.60.5.23 > 10.9.0.5.33494: Flags [.], ack 2, win 510, options [nop,nop,TS val 3184612624 ecr 416585866], length 0
+16:12:46.603189 IP 192.168.60.5.56827 > 1.1.1.1.53: 54502+ PTR? 5.0.9.10.in-addr.arpa. (39)
+16:12:46.998088 IP 10.9.0.5.52430 > 192.168.60.6.23: Flags [S], seq 250505799, win 64240, options [mss 1460,sackOK,TS val 170807569 ecr 0,nop,wscale 7], length 0
+16:12:46.998133 IP 192.168.60.6.23 > 10.9.0.5.52430: Flags [S.], seq 1904827743, ack 250505800, win 65160, options [mss 1460,sackOK,TS val 239647090 ecr 170807569,nop,wscale 7], length 0
+16:12:46.998169 IP 10.9.0.5.52430 > 192.168.60.6.23: Flags [.], ack 1, win 502, options [nop,nop,TS val 170807569 ecr 239647090], length 0
+16:12:46.998624 IP 10.9.0.5.52430 > 192.168.60.6.23: Flags [F.], seq 1, ack 1, win 502, options [nop,nop,TS val 170807570 ecr 239647090], length 0
+16:12:47.005008 IP 192.168.60.6.23 > 10.9.0.5.52430: Flags [.], ack 2, win 510, options [nop,nop,TS val 239647097 ecr 170807570], length 0
+16:12:46.973744 IP 192.168.60.6.51852 > 1.1.1.1.53: 11854+ PTR? 5.0.9.10.in-addr.arpa. (39)
+16:12:50.610910 IP 192.168.60.5.33432 > 8.8.8.8.53: 54502+ PTR? 5.0.9.10.in-addr.arpa. (39)
+16:12:50.975935 IP 192.168.60.6.53893 > 8.8.8.8.53: 11854+ PTR? 5.0.9.10.in-addr.arpa. (39)
+16:12:51.607088 IP 192.168.60.5.51891 > 1.1.1.1.53: 54502+ PTR? 5.0.9.10.in-addr.arpa. (39)

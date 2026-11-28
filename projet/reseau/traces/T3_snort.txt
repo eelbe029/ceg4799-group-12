@@ -1,0 +1,18 @@
+# 2026-11-28T16:27:33-05:00     o"  )~   Version 2.9.7.0 GRE (Build 149) 
+# Regle :
+#   alert tcp any any -> $HOME_NET 23 (msg:"R4 SYN flood vers telnet (seuil 20 SYN/s par destination)"; flow:stateless; flags:S,12; detection_filter:track by_dst, count 20, seconds 1; classtype:attempted-dos; sid:1000401; rev:1;)
+
+===== Capture FAUTIVE : /home/seed/lab1/projet/reseau/captures/R3_anomalie.pcap
+$ snort -q -k none -K none -A console -c snort.conf -r R3_anomalie.pcap
+11/28-16:15:39.022017  [**] [1:1000401:1] R4 SYN flood vers telnet (seuil 20 SYN/s par destination) [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.0.164:51765 -> 192.168.60.5:23
+11/28-16:15:39.022980  [**] [1:1000401:1] R4 SYN flood vers telnet (seuil 20 SYN/s par destination) [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.0.149:2359 -> 192.168.60.5:23
+11/28-16:15:39.023831  [**] [1:1000401:1] R4 SYN flood vers telnet (seuil 20 SYN/s par destination) [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.0.248:46646 -> 192.168.60.5:23
+11/28-16:15:39.024626  [**] [1:1000401:1] R4 SYN flood vers telnet (seuil 20 SYN/s par destination) [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.0.205:1967 -> 192.168.60.5:23
+11/28-16:15:39.025464  [**] [1:1000401:1] R4 SYN flood vers telnet (seuil 20 SYN/s par destination) [**] [Classification: Attempted Denial of Service] [Priority: 2] {TCP} 10.9.0.229:45443 -> 192.168.60.5:23
+-> 1464 alerte(s) sid:1000401
+
+===== Capture NORMALE : /home/seed/lab1/projet/reseau/captures/R3_normal.pcap
+$ snort -q -k none -K none -A console -c snort.conf -r R3_normal.pcap
+
+-> 0 alerte(s) sid:1000401
+
