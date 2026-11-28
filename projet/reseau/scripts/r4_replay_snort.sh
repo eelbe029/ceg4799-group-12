@@ -21,6 +21,11 @@ run() {  # $1 = etiquette, $2 = pcap
   local alerts
   # -K none : pas de journal sur disque (evite /var/log/snort, non accessible sans sudo)
   alerts=$(snort -q -k none -K none -A console -c snort.conf -r "$2" 2>&1)
+  if echo "$alerts" | grep -qiE 'ERROR|Fatal'; then
+    echo "$alerts"
+    echo "-> Snort a echoue : resultat non valide (corriger snort.conf / local.rules)"
+    exit 1
+  fi
   echo "$alerts" | head -5
   local n
   n=$(echo "$alerts" | grep -c '1000401' || true)
