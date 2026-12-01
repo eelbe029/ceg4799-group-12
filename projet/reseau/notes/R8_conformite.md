@@ -22,22 +22,38 @@ Commande : `./scripts/r8_conformite.sh` -> `traces/R8_conformite.txt`,
 
 | # | Cas | Attendu (`Decide`) | Observe (banc) | Verdict |
 |---|---|---|---|---|
-| 1 | `new_http_A_to_B` | ALLOW | _a completer_ | _a completer_ |
-| 2 | `established_A_to_B` | ALLOW | _a completer_ | _a completer_ |
+| 1 | `new_http_A_to_B` | ALLOW | ALLOW | OK |
+| 2 | `established_A_to_B` | ALLOW | ALLOW | OK |
 | 3 | `related_B_to_A_return` | ALLOW | voir section 3 (limite) | - |
-| 4 | `new_http_B_to_A` | DENY | _a completer_ | _a completer_ |
-| 5 | `new_telnet_A_to_B` | DENY | _a completer_ | _a completer_ |
-| 6 | `new_udp_port80_A_to_B` | DENY | _a completer_ | _a completer_ |
-| 7 | `new_icmp_A_to_B` | DENY | _a completer_ | _a completer_ |
-| 8 | `established_reverse_dir` | ALLOW | _a completer_ | _a completer_ |
-| 9 | `invalid_http_A_to_B` | DENY | _a completer_ | _a completer_ |
-| 10 | `new_http_other_to_B` | DENY | _a completer_ | _a completer_ |
-| 11 | `new_http_wrong_port` | DENY | _a completer_ | _a completer_ |
-| 12 | `new_other_proto_port80` | DENY | _a completer_ | _a completer_ |
+| 4 | `new_http_B_to_A` | DENY | DENY | OK |
+| 5 | `new_telnet_A_to_B` | DENY | DENY | OK |
+| 6 | `new_udp_port80_A_to_B` | DENY | DENY | OK |
+| 7 | `new_icmp_A_to_B` | DENY | DENY | OK |
+| 8 | `established_reverse_dir` | ALLOW | ALLOW | OK |
+| 9 | `invalid_http_A_to_B` | DENY | DENY (apres correction, section 4.1) | OK |
+| 10 | `new_http_other_to_B` | DENY | DENY | OK |
+| 11 | `new_http_wrong_port` | DENY | DENY | OK |
+| 12 | `new_other_proto_port80` | DENY | DENY | OK |
 
-(Remplir les colonnes « Observe » et « Verdict » a partir de
-`traces/R8_conformite.txt` et `traces/R8_established.txt` une fois le script
-execute sur la VM SEED; `OK` si observe = attendu, `ECART` sinon.)
+Resultats obtenus par `./scripts/r8_conformite.sh` sur le banc SEED (traces
+dans `traces/R8_conformite.txt`, `traces/R8_established.txt`); `OK` si
+observe = attendu. Les 9 paquets a etat New/Invalid et les deux sens de la
+session etablie (cas 2 et 8) concordent tous avec `Decide` une fois les deux
+anomalies de la section 4 corrigees.
+
+**Note sur le cas 10** : l'enonce suggere une source « hors des deux
+reseaux » (modele `Zone_Other`); le harnais utilise en pratique
+`192.168.60.99` (adresse non attribuee du sous-reseau B lui-meme) plutot
+qu'une adresse reellement externe (ex. `172.16.0.1`). Raison : une adresse
+reellement externe est refusee par la garde de securite de
+`scripts/r8_packet.py` (meme garde que `r3_synflood.py` : source et
+destination doivent appartenir au banc isole), car si le pare-feu l'acceptait
+a tort, la reponse de l'hote destinataire tenterait de sortir du banc via la
+route par defaut du routeur (risque deja documente dans `LISEZMOI.md`,
+section Securite). `192.168.60.99` echoue au meme critere reel que testerait
+une adresse externe (`-s 10.9.0.0/24` dans `scripts/charger_parefeu.sh`), et
+toute reponse reste contenue dans le sous-reseau 192.168.60.0/24 directement
+connu du routeur : la frontiere P2 testee est la meme, sans le risque.
 
 ## 2. Ordre des regles, etats de connexion, cas limites
 
@@ -75,34 +91,79 @@ pas les deux etats) : aucun ecart specifique a `RELATED` n'est attendu
 puisque la regle deployee et `Is_Established_Or_Related` traitent les deux
 etats de maniere strictement identique.
 
-## 4. Contre-exemple (trouve ou provoque), correction, nouvel essai
+## 4. Contre-exemples (trouve et provoque), correction, nouvel essai
 
-Contre-exemple **provoque** : `scripts/charger_parefeu_bogue_R8.sh` retire le
-critere de source `-s 10.9.0.0/24` de la regle P2 (exemple suggere par
-l'enonce : « un critere de source oublie »). Charger cette variante sur le
-routeur (a la place de `charger_parefeu.sh`, UNE SEULE FOIS, a des fins de
-demonstration) et rejouer les cas 10 et 4 :
+Deux anomalies reelles sont apparues pendant l'execution de R8 - une
+**trouvee** (non anticipee, dans le reglage du noyau du routeur) et une
+**provoquee** (demandee par l'enonce, dans les regles elles-memes). Les deux
+suivent le meme cycle : ecart observe -> cause isolee -> correction ->
+nouvel essai conforme.
+
+### 4.1 Contre-exemple trouve : `nf_conntrack_tcp_loose`
+
+Premier essai du cas 9 (`invalid_http_A_to_B`, un `ACK` envoye sans `SYN`
+prealable, cense etre classe `INVALID` par `conntrack` et donc refuse par
+defaut) : **observe = ALLOW** au lieu de `DENY` attendu, alors que
+`scripts/charger_parefeu.sh` (regle correcte) etait en place.
+
+Cause isolee : `docker exec seed-router sysctl net.netfilter.nf_conntrack_tcp_loose`
+retournait `1` (valeur par defaut de la plupart des distributions Linux). En
+mode « loose », `conntrack` peut rattacher un segment TCP qui ne correspond a
+aucune connexion suivie (ici l'`ACK` isole) a une connexion existante plutot
+que de le classer `INVALID` - il est alors accepte par la regle P3
+(`ESTABLISHED,RELATED`) au lieu de tomber au refus par defaut. Ce reglage,
+et non une regle Netfilter mal ecrite, explique l'ecart.
+
+Correction : `net.netfilter.nf_conntrack_tcp_loose=0` ajoute aux `sysctls:`
+du service `Router` dans `Labsetup/docker-compose.yml` (a cote de
+`net.ipv4.ip_forward=1`, deja present) - un reglage en direct
+(`sysctl -w ...` dans le conteneur) echoue avec `Read-only file system`, le
+sysctl doit donc etre declare a la creation du conteneur. Apres
+`dcdown && dcbuild && dcup -d` puis rechargement de la politique, le cas 9
+revient a `DENY`, conforme a l'attendu (voir tableau section 1). Cette seule
+ligne ajoutee au `docker-compose.yml` du banc SEED est documentee ici
+precisement parce qu'elle s'ecarte de la copie « non modifiee » annoncee
+dans `LISEZMOI.md` - deviation volontaire et minimale, motivee par ce
+contre-exemple.
+
+### 4.2 Contre-exemple provoque : critere de source oublie
+
+`scripts/charger_parefeu_bogue_R8.sh` retire le critere de source
+`-s 10.9.0.0/24` de la regle P2 (exemple suggere par l'enonce : « un critere
+de source oublie »). Charge sur le routeur (a la place de
+`charger_parefeu.sh`, UNE SEULE FOIS, a des fins de demonstration), puis cas
+10 et 4 rejoues :
 
 | Cas | Attendu | Observe (regle buguee) | Verdict |
 |---|---|---|---|
-| `new_http_other_to_B` | DENY | _a completer (ALLOW attendu a tort)_ | ECART |
-| `new_http_B_to_A` | DENY | _a completer_ | _a completer_ |
+| `new_http_other_to_B` | DENY | ALLOW (1 paquet recu par `host1`) | ECART |
+| `new_http_B_to_A` | DENY | DENY (0 paquet recu par `hostA`) | OK |
 
-Le cas 10 doit basculer a `ALLOW` a tort (source hors des deux reseaux,
-acceptee alors que ni P2 ni aucune autre propriete ne l'autorise) : c'est le
-contre-exemple. Le cas 4 reste `DENY` malgre le bogue, car la regle buguee
-filtre encore sur `-d 192.168.60.0/24`, et `IP_A` (source de `new_http_B_to_A`
-observee depuis B) n'est pas dans ce sous-reseau de destination - a verifier
-et noter explicitement, car un ecart inattendu ici indiquerait un second
-bogue.
+Le cas 10 bascule bien a `ALLOW` a tort (source `192.168.60.99`, hors
+`10.9.0.0/24`, acceptee alors que ni P2 ni aucune autre propriete ne
+l'autorise) : c'est le contre-exemple demande. Le cas 4 reste `DENY` malgre
+le bogue, car la regle buguee filtre encore sur `-d 192.168.60.0/24`, et la
+source reelle de `new_http_B_to_A` (`host1`, 192.168.60.0/24) n'est pas dans
+ce sous-reseau de destination - confirme, aucun second bogue.
 
-Correction : recharger `scripts/charger_parefeu.sh` (regle correcte,
-critere de source retabli) et rejouer le cas 10 une derniere fois; il doit
-revenir a `DENY`, conforme a l'attendu.
+Correction : rechargement de `scripts/charger_parefeu.sh` (regle correcte,
+critere de source retabli) et nouvel essai du cas 10 :
 
 | Cas | Attendu | Observe (regle corrigee) | Verdict |
 |---|---|---|---|
-| `new_http_other_to_B` | DENY | _a completer (DENY attendu)_ | OK |
+| `new_http_other_to_B` | DENY | DENY (0 paquet recu par `host1`, filtre `ip src 192.168.60.99 and ip dst 192.168.60.5`) | OK |
+
+### 4.3 Anomalie de methode trouvee et corrigee : detection par taille de fichier
+
+Un premier essai du cas 10 (regle correcte en place) avait signale a tort
+`ECART` (`ALLOW` observe). Cause : `run_case` determinait `ALLOW`/`DENY` par
+`test -s "$cap"` (le fichier de capture existe et n'est pas vide), or
+`tcpdump -w` ecrit un en-tete pcap de 24 octets des le demarrage, meme
+lorsque zero paquet n'est capture - le fichier n'est donc jamais vraiment
+vide, et `test -s` renvoie toujours vrai. Corrige en comptant les paquets
+reellement decodes (`tcpdump -r "$cap" | wc -l`) plutot que la taille du
+fichier; rejoue de l'ensemble des 9 cas New/Invalid apres correction,
+resultats tous conformes (tableau section 1).
 
 ## 5. Pieces jointes
 

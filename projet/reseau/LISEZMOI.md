@@ -1,10 +1,15 @@
 # Volet reseau - Phase 1 (R1-R4, essais T1-T3) et politique/decision (R5-R8)
 
-Banc : `Labsetup/`, copie non modifiee du Labsetup du « Firewall Exploration
-Lab » de SEED (source : https://seedsecuritylabs.org/Labs_20.04/Files/Firewall/Labsetup.zip,
+Banc : `Labsetup/`, copie du Labsetup du « Firewall Exploration Lab » de SEED
+(source : https://seedsecuritylabs.org/Labs_20.04/Files/Firewall/Labsetup.zip,
 indique par l'assistant; seuls docker-compose.yml, router/ et volumes/ sont
-repris). Hotes : hostA 10.9.0.5; host1-3 192.168.60.5-7; routeur seed-router
-10.9.0.11 / 192.168.60.11 (pare-feu, chaine FORWARD).
+repris), avec UNE seule ligne ajoutee par rapport a l'original : dans
+`docker-compose.yml`, service `Router`, `sysctls:` contient aussi
+`net.netfilter.nf_conntrack_tcp_loose=0` (defaut Linux : `1`). Deviation
+necessaire pour R8 - voir `notes/R8_conformite.md`, section 4.1, pour la
+cause et le contre-exemple qui l'a revelee. Hotes : hostA 10.9.0.5; host1-3
+192.168.60.5-7; routeur seed-router 10.9.0.11 / 192.168.60.11 (pare-feu,
+chaine FORWARD).
 
 ## Demarrer / arreter le banc (VM SEED, depuis ce dossier)
 ```bash
