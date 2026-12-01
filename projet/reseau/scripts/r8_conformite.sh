@@ -34,7 +34,12 @@ run_case() {
   docker exec "$srcc" python3 "$SCRIPT_REMOTE" "$srcip" "$dstip" "$proto" "$dport" "$flags"
   sleep 2
   after=$(drop_count)
-  if docker exec "$dstc" test -s "$cap" 2>/dev/null; then observed=ALLOW; else observed=DENY; fi
+  # Compter les paquets reellement decodes plutot que tester la taille du
+  # fichier : tcpdump -w ecrit un en-tete pcap de 24 octets des le demarrage,
+  # meme pour zero paquet capture, donc "test -s" est toujours vrai et signale
+  # ALLOW a tort (trouve pendant R8, voir notes/R8_conformite.md section 4.3).
+  pkt_count=$(docker exec "$dstc" sh -c "tcpdump -r '$cap' 2>/dev/null | wc -l" 2>/dev/null || echo 0)
+  if [ "${pkt_count:-0}" -gt 0 ]; then observed=ALLOW; else observed=DENY; fi
   docker exec "$dstc" rm -f "$cap" 2>/dev/null || true
   local verdict=OK
   [ "$observed" = "$attendu" ] || verdict="ECART"
@@ -51,7 +56,12 @@ echo "== R8 - paquets a etat New / Invalid (une seule politique chargee a la foi
   run_case new_udp_port80_A_to_B "$HOST_A" "$IP_A" "$HOST_1" "$IP_1" udp 80  -  DENY
   run_case new_icmp_A_to_B      "$HOST_A" "$IP_A" "$HOST_1" "$IP_1" icmp 0   -  DENY
   run_case invalid_http_A_to_B  "$HOST_A" "$IP_A" "$HOST_1" "$IP_1" tcp 80   A  DENY
-  run_case new_http_other_to_B  "$HOST_A" 172.16.0.1 "$HOST_1" "$IP_1" tcp 80 S DENY
+  # Source hors des deux reseaux du banc (modele Zone_Other) representee par
+  # 192.168.60.99 (non attribuee, dans le sous-reseau B lui-meme) plutot
+  # qu'une adresse reellement externe : cf. notes/R8_conformite.md, note sous
+  # le tableau section 1, pour la justification (garde de securite de
+  # r8_packet.py + risque de sortie du banc via la route par defaut).
+  run_case new_http_other_to_B  "$HOST_A" 192.168.60.99 "$HOST_1" "$IP_1" tcp 80 S DENY
   run_case new_http_wrong_port  "$HOST_A" "$IP_A" "$HOST_1" "$IP_1" tcp 8080 S DENY
   run_case new_other_proto_port80 "$HOST_A" "$IP_A" "$HOST_1" "$IP_1" other 80 - DENY
 } | tee "$T/R8_conformite.txt"
