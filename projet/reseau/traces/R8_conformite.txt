@@ -1,0 +1,19 @@
+# 2026-12-01T14:41:12-05:00   politique en place : scripts/charger_parefeu.sh
+envoye : 10.9.0.5 -> 192.168.60.5 proto=tcp dport=80 flags=S
+new_http_A_to_B          attendu=ALLOW  observe=ALLOW  (deny_count 0->0)  OK
+envoye : 192.168.60.5 -> 10.9.0.5 proto=tcp dport=80 flags=S
+new_http_B_to_A          attendu=DENY   observe=DENY   (deny_count 4->5)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=tcp dport=23 flags=S
+new_telnet_A_to_B        attendu=DENY   observe=DENY   (deny_count 5->6)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=udp dport=80 flags=-
+new_udp_port80_A_to_B    attendu=DENY   observe=DENY   (deny_count 6->7)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=icmp dport=0 flags=-
+new_icmp_A_to_B          attendu=DENY   observe=DENY   (deny_count 7->8)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=tcp dport=80 flags=A
+invalid_http_A_to_B      attendu=DENY   observe=DENY   (deny_count 8->9)  OK
+envoye : 192.168.60.99 -> 192.168.60.5 proto=tcp dport=80 flags=S
+new_http_other_to_B      attendu=DENY   observe=DENY   (deny_count 9->9)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=tcp dport=8080 flags=S
+new_http_wrong_port      attendu=DENY   observe=DENY   (deny_count 9->10)  OK
+envoye : 10.9.0.5 -> 192.168.60.5 proto=other dport=80 flags=-
+new_other_proto_port80   attendu=DENY   observe=DENY   (deny_count 10->11)  OK

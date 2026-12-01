@@ -1,0 +1,14 @@
+# session nc sur 192.168.60.5:80, demarree pour ce test puis arretee
+Fichier            : /home/seed/Desktop/ceg4799-group-12/projet/reseau/captures/R8_established.pcap
+Paquets            : 8   duree : 5.000 s
+Premier / dernier  : 1796153302.349470 / 1796153307.348997
+Protocoles         : TCP=8
+Drapeaux TCP       : ACK (sans SYN)=4, FIN=2, SYN=1, SYN-ACK=1
+Sources SYN dist.  : 1
+SYN uniques        : 1   retransmissions (meme src,port,seq) : 0
+Ports dest. max/src: 1
+Pic SYN/s          : 1
+Ratio SYN-ACK/SYN  : 1.00   ACK sans SYN : 4
+Top 5 flux         :
+       5  10.9.0.5 -> 192.168.60.5
+       3  192.168.60.5 -> 10.9.0.5
