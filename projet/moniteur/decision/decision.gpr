@@ -1,0 +1,36 @@
+--  CEG 4799 / CSI 4539 - Projet Lab 4-5, Phase 1 Partie B
+--  GPR project for the SPARK policy decision function (R7).
+--
+--  Build : gprbuild  -P decision.gpr
+--  Flow  : gnatprove -P decision.gpr --mode=flow
+--  Prove : gnatprove -P decision.gpr --mode=prove --level=2
+--
+--  src/    SPARK code (SPARK_Mode => On)      : package Decision_Function
+--  tests/  non-SPARK harness (SPARK_Mode => Off) : procedure Test_Decision
+--
+--  Decision_Function is reused as-is by the policy monitor at phase 2
+--  (section 2.4 / M1-M2 of the project statement) : no change is made to
+--  src/ when the monitor is wired in, only a new caller is added.
+
+project Decision is
+
+   for Source_Dirs use ("src", "tests");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Create_Missing_Dirs use "True";
+   for Main use ("test_decision.adb");
+
+   package Compiler is
+      --  -gnata  : contracts (Pre, Post) are checked at run time
+      --  -gnatwa : all compiler warnings
+      --  -gnato  : overflow checks (no check is ever suppressed)
+      for Default_Switches ("Ada") use ("-gnata", "-gnatwa", "-gnato", "-g");
+   end Compiler;
+
+   package Prove is
+      --  No allocator, no pragma Suppress, no pragma Assume : the proof
+      --  covers the whole function with no undischarged hypothesis.
+      for Proof_Switches ("Ada") use ("--level=2");
+   end Prove;
+
+end Decision;
