@@ -1,0 +1,2 @@
+--  M5 : aucune allocation dynamique dans le moniteur.
+pragma Restrictions (No_Allocators);

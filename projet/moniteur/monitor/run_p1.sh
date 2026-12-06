@@ -1,0 +1,30 @@
+#!/bin/bash
+# Partie 1 (M1-M3) : construit, prouve (flow puis prove niveau 2) et execute
+# les essais du moniteur. Chaque sortie est gardee dans traces/ avec la
+# commande executee (exigence « les traces montrent la commande et le resultat »).
+#
+# Usage (VM SEED) : projet/moniteur/monitor/run_p1.sh [flow|prove|test|all]
+set -uo pipefail
+HERE="$(cd "$(dirname "$0")" && pwd)"            # projet/moniteur/monitor
+T="$HERE/../traces"
+mkdir -p "$T"
+cd "$HERE"
+WHAT="${1:-all}"
+
+for tool in gprbuild gnatprove; do
+  command -v "$tool" >/dev/null || { echo "$tool absent du PATH (voir notes/P1_M1_M3_moniteur.md ou demander a Claude)"; exit 1; }
+done
+
+step() {  # $1 = trace, reste = commande
+  local f="$T/$1"; shift
+  { echo "# $(date -Is)  $(gnatprove --version 2>&1 | head -1)"; echo "\$ $*"; "$@"; echo "[code de sortie : $?]"; } 2>&1 | tee "$f"
+}
+
+case "$WHAT" in
+  flow|all)  step P1_flow.txt  gnatprove -P monitor.gpr --mode=flow --report=all -j0 ;;&
+  prove|all) start=$(date +%s); step P1_prove.txt gnatprove -P monitor.gpr --mode=prove --level=2 --report=all -j0
+             echo "temps de preuve : $(( $(date +%s) - start )) s" | tee -a "$T/P1_prove.txt"
+             grep -E '^(Total|Run-time|Assertions|Functional|Data|Flow|Initialization|Termination)' obj/gnatprove/gnatprove.out | tee "$T/P1_prove_resume.txt" ;;&
+  test|all)  step P1_build.txt gprbuild -P monitor.gpr
+             step P1_test_monitor.txt ./bin/test_monitor ;;
+esac

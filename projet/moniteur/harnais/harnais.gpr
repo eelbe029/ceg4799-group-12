@@ -1,0 +1,35 @@
+--  CEG 4799 / CSI 4539 - Projet, phase 2 (M7)
+--  Harnais d'essai : main en C, frontiere Ada mince (Monitor_C_API), le tout
+--  hors SPARK. Le coeur SPARK est importe du projet du moniteur.
+--
+--  Construire : gprbuild -P harnais.gpr
+--  Executer   : python3 run_harness.py            (Linux)
+--               python run_harness.py             (Windows)
+--
+--  Le coeur (Monitor, Audit_Log, Request_Parser, Input_Validator,
+--  Decision_Function) vient de ../monitor/monitor.gpr.
+
+with "../monitor/monitor.gpr";
+
+project Harnais is
+
+   for Languages use ("Ada", "C");
+   for Source_Dirs use ("src");
+   for Object_Dir use "obj";
+   for Exec_Dir use "bin";
+   for Create_Missing_Dirs use "True";
+   for Main use ("harness.c");
+
+   package Builder is
+      for Executable ("harness.c") use "harness";
+   end Builder;
+
+   package Compiler is
+      for Default_Switches ("Ada") use ("-gnata", "-gnatwa", "-gnato", "-g");
+      for Default_Switches ("C") use ("-Wall", "-Wextra", "-O1", "-g");
+   end Compiler;
+
+   --  Le harnais n'est pas prouve : on lance GNATprove sur monitor.gpr,
+   --  jamais sur ce projet.
+
+end Harnais;

@@ -1,0 +1,9 @@
+*.sh text eol=lf
+*.py text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.ads text eol=lf
+*.adb text eol=lf
+*.gpr text eol=lf
+*.jsonl text eol=lf
+*.ps1 text eol=crlf
