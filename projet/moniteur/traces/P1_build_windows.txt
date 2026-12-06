@@ -1,13 +1,6 @@
-﻿# 2026-12-06T17:52:30  Windows  GNAT 14.2.0 / gnatprove: Why3 for gnatprove version 1.6.0+git
+﻿# 2026-12-06T17:55:39  Windows  GNAT 14.2.0 / gnatprove: Why3 for gnatprove version 1.6.0+git
 $ gprbuild -P C:\Users\dahda\Documents\Repos\ceg4799-group-12\projet\moniteur\monitor\monitor.gpr
-[Ada Compile]     audit_log.adb
-[Ada Compile]     decision_function.adb
-[Ada Compile]     input_validator.adb
-[Ada Compile]     monitor.adb
-[Ada Compile]     monitor_types.ads
-[Ada Compile]     request_parser.adb
 [Ada Compile]     test_monitor.adb
 [Ada Bind]        test_monitor
-[Ada Post-Bind]   b__test_monitor.adb
 [Link]            test_monitor.exe
 [code de sortie : 0]

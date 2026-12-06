@@ -36,6 +36,26 @@ is
                 & " overflow=" & Boolean'Image (Audit_Overflowed (M)));
    end Show_State;
 
+   --  Affichage sur : octets non imprimables ecrits \xHH (trace en texte).
+   function Visible (S : String) return String is
+      Hex : constant String := "0123456789ABCDEF";
+   begin
+      if S'Length = 0 then
+         return "";
+      end if;
+      declare
+         C    : constant Character := S (S'First);
+         Rest : constant String := Visible (S (S'First + 1 .. S'Last));
+      begin
+         if C in ' ' .. '~' then
+            return C & Rest;
+         else
+            return "\x" & Hex (Character'Pos (C) / 16 + 1)
+                        & Hex (Character'Pos (C) mod 16 + 1) & Rest;
+         end if;
+      end;
+   end Visible;
+
    --  Soumet Text et verifie decision, cause et entree d'audit.
    procedure Expect
      (M        : in out Monitor_State;
@@ -53,7 +73,7 @@ is
       Clock := Clock + 150;
       Submit (M, Client, Role, Raw, Clock, Result, Reason);
       Check (Result = Want and then Reason = Want_Why,
-             Role_Kind'Image (Role) & " """ & Text & """ -> "
+             Role_Kind'Image (Role) & " """ & Visible (Text) & """ -> "
              & Decision'Image (Result) & " " & Reason_Kind'Image (Reason));
       Check (Audit_Total (M) = Before + 1
              and then Last_Entry (M).Result = Result
