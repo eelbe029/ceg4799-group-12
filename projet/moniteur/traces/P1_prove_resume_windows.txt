@@ -1,0 +1,9 @@
+﻿SPARK Analysis results        Total        Flow                                  Provers   Justified   Unproved
+Data Dependencies                17          17                                        .           .          .
+Flow Dependencies                 1           1                                        .           .          .
+Initialization                   18          18                                        .           .          .
+Run-time Checks                  55           .                                55 (CVC5)           .          .
+Assertions                        6           .                                 6 (CVC5)           .          .
+Functional Contracts             25           .    25 (CVC5 96%, Trivial 3%, altergo 1%)           .          .
+Termination                      26          26                                        .           .          .
+Total                           148    62 (42%)                                 86 (58%)           .          .

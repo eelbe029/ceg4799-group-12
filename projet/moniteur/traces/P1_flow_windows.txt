@@ -1,0 +1,69 @@
+﻿# 2026-12-06T17:51:42  Windows  GNAT 14.2.0 / gnatprove: Why3 for gnatprove version 1.6.0+git
+$ gnatprove -P C:\Users\dahda\Documents\Repos\ceg4799-group-12\projet\moniteur\monitor\monitor.gpr --mode=flow --report=all -j1
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: analysis of data and information flow ...
+decision_function.ads:72:13: info: implicit aspect Always_Terminates on "Is_New_Http_A_To_B" has been proved, subprogram will terminate
+decision_function.ads:78:09: info: data dependencies proved
+decision_function.ads:82:13: info: implicit aspect Always_Terminates on "Is_Established_Or_Related" has been proved, subprogram will terminate
+decision_function.ads:84:09: info: data dependencies proved
+decision_function.ads:92:13: info: implicit aspect Always_Terminates on "Is_Authorized" has been proved, subprogram will terminate
+decision_function.ads:94:09: info: data dependencies proved
+decision_function.ads:112:13: info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+decision_function.ads:114:06: info: data dependencies proved
+monitor.adb:33:07: info: initialization of "Buf" proved
+monitor.adb:34:07: info: initialization of "Len" proved
+monitor.adb:35:07: info: initialization of "Status" proved
+monitor.ads:40:13: info: implicit aspect Always_Terminates on "Is_Safe" has been proved, subprogram will terminate
+monitor.ads:42:13: info: implicit aspect Always_Terminates on "Audit_Count" has been proved, subprogram will terminate
+monitor.ads:43:13: info: implicit aspect Always_Terminates on "Audit_Lost" has been proved, subprogram will terminate
+monitor.ads:44:13: info: implicit aspect Always_Terminates on "Audit_Total" has been proved, subprogram will terminate
+monitor.ads:45:13: info: implicit aspect Always_Terminates on "Audit_Overflowed" has been proved, subprogram will terminate
+monitor.ads:46:13: info: implicit aspect Always_Terminates on "Audit_Saturated" has been proved, subprogram will terminate
+monitor.ads:48:13: info: implicit aspect Always_Terminates on "Audit_Get" has been proved, subprogram will terminate
+monitor.ads:51:13: info: implicit aspect Always_Terminates on "Last_Entry" has been proved, subprogram will terminate
+monitor.ads:56:26: info: initialization of "M" proved
+monitor.ads:58:06: info: data dependencies proved
+monitor.ads:66:21: info: initialization of "M" proved
+monitor.ads:68:06: info: data dependencies proved
+monitor.ads:79:07: info: initialization of "Result" proved
+monitor.ads:80:07: info: initialization of "Reason" proved
+monitor.ads:82:06: info: data dependencies proved
+monitor_types.ads:37:13: info: implicit aspect Always_Terminates on "Permitted" has been proved, subprogram will terminate
+monitor_types.ads:44:09: info: data dependencies proved
+monitor_types.ads:68:13: info: implicit aspect Always_Terminates on "Same_Payload" has been proved, subprogram will terminate
+monitor_types.ads:72:09: info: data dependencies proved
+request_parser.adb:16:07: info: initialization of "Src" proved
+request_parser.adb:16:12: info: initialization of "Dst" proved
+request_parser.adb:17:07: info: initialization of "Proto" proved
+request_parser.adb:18:07: info: initialization of "State" proved
+request_parser.adb:19:07: info: initialization of "P" proved
+request_parser.adb:20:07: info: initialization of "Port_Last" proved
+request_parser.ads:31:13: info: implicit aspect Always_Terminates on "Pow10" has been proved, subprogram will terminate
+request_parser.ads:39:09: info: data dependencies proved
+request_parser.ads:41:33: info: initialization of "Result" proved
+request_parser.ads:43:06: info: data dependencies proved
+audit_log.ads:37:13: info: implicit aspect Always_Terminates on "Count" has been proved, subprogram will terminate
+audit_log.ads:38:13: info: implicit aspect Always_Terminates on "Lost" has been proved, subprogram will terminate
+audit_log.ads:39:13: info: implicit aspect Always_Terminates on "Total" has been proved, subprogram will terminate
+audit_log.ads:40:13: info: implicit aspect Always_Terminates on "Overflowed" has been proved, subprogram will terminate
+audit_log.ads:41:13: info: implicit aspect Always_Terminates on "Is_Saturated" has been proved, subprogram will terminate
+audit_log.ads:45:13: info: implicit aspect Always_Terminates on "Valid" has been proved, subprogram will terminate
+audit_log.ads:48:13: info: implicit aspect Always_Terminates on "Get" has been proved, subprogram will terminate
+audit_log.ads:52:13: info: implicit aspect Always_Terminates on "Last" has been proved, subprogram will terminate
+audit_log.ads:55:21: info: initialization of "L" proved
+audit_log.ads:57:06: info: data dependencies proved
+audit_log.ads:65:06: info: data dependencies proved
+audit_log.ads:92:13: info: implicit aspect Always_Terminates on "Phys" has been proved, subprogram will terminate
+audit_log.ads:94:09: info: data dependencies proved
+input_validator.ads:61:13: info: implicit aspect Always_Terminates on "All_Allowed" has been proved, subprogram will terminate
+input_validator.ads:63:09: info: data dependencies proved
+input_validator.ads:66:13: info: implicit aspect Always_Terminates on "Is_Valid" has been proved, subprogram will terminate
+input_validator.ads:68:09: info: data dependencies proved
+input_validator.ads:86:07: info: initialization of "Buffer" proved
+input_validator.ads:87:07: info: initialization of "Length" proved
+input_validator.ads:88:07: info: initialization of "Status" proved
+input_validator.ads:90:06: info: data dependencies proved
+input_validator.ads:91:06: info: flow dependencies proved
+Summary logged in C:\Users\dahda\Documents\Repos\ceg4799-group-12\projet\moniteur\monitor\obj\gnatprove\gnatprove.out
+[code de sortie : 0]

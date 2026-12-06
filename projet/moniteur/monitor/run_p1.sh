@@ -24,8 +24,8 @@ step() {  # $1 = trace, reste = commande
 }
 
 case "$WHAT" in
-  flow|all)  step P1_flow.txt  gnatprove -P monitor.gpr --mode=flow --report=all -j0 ;;&
-  prove|all) start=$(date +%s); step P1_prove.txt gnatprove -P monitor.gpr --mode=prove --level=2 --report=all -j0
+  flow|all)  step P1_flow.txt  gnatprove -P monitor.gpr --mode=flow --report=all -j1 ;;&
+  prove|all) start=$(date +%s); step P1_prove.txt gnatprove -P monitor.gpr --mode=prove --level=2 --report=all -j1 -f
              echo "temps de preuve : $(( $(date +%s) - start )) s" | tee -a "$T/P1_prove.txt"
              grep -E '^(Total|Run-time|Assertions|Functional|Data|Flow|Initialization|Termination)' obj/gnatprove/gnatprove.out | tee "$T/P1_prove_resume.txt" ;;&
   test|all)  step P1_build.txt gprbuild -P monitor.gpr

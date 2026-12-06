@@ -1,7 +1,7 @@
 # Demo phase 2 - partie 1 (M1-M3) : scenarios 1, 2, 3 et file d'audit du 5
 
-Avant la seance : `run_p1.sh all` deja passe sur la VM, traces poussees.
-Un terminal ouvert dans `~/lab1/projet/moniteur/monitor`.
+Avant la seance : traces deja dans `traces/` (Windows : `run_p1.ps1 all`;
+VM : `run_p1.sh test`). Essais sur la VM (ou Windows); preuve sous Windows.
 
 ## Scenarios 1, 2, 3 et saturation de la file (environ 4 min)
 ```bash
@@ -20,9 +20,12 @@ Dire, en suivant la sortie :
    total, debordement signale, entrees 45 a 300 dans l'ordre, sans trou. »
 
 ## Preuve de la partie 1 (si l'assistant la demande)
-```bash
-gnatprove -P monitor.gpr --mode=prove --level=2 --report=fail -j0
+Sous Windows, dans PowerShell (environ 45 s) :
+```powershell
+cd $HOME\spark\outils; alr -n exec -- gnatprove -P C:\Users\dahda\Documents\Repos\ceg4799-group-12\projet\moniteur\monitor\monitor.gpr --mode=prove --level=2 --report=fail -j1 -f
 ```
+Attendu : aucune ligne `medium`/`high`; `monitor/obj/gnatprove/gnatprove.out`
+donne Total 148, 0 non prouve, 0 pragma Assume.
 Montrer la postcondition de `Submit` dans `src/monitor.ads` (M1, M2, M3) et
 l'invariant `Valid` de `src/audit_log.ads`.
 

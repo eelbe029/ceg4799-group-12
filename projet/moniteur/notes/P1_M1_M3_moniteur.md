@@ -64,10 +64,27 @@ decision ne peut echapper au journal.
 chaque decision; la derniere entree porte le client, le role, la decision, la
 cause et l'horodatage de la decision; `Total = Count + Lost`; ordre preserve.
 
-## Resultats (a remplir depuis les traces de la VM)
-| Element | Resultat |
-|---|---|
-| gnatprove flow | __ |
-| gnatprove prove --level=2 (ligne Total) | __ |
-| test_monitor | __ OK / __ ECHEC |
-| Contre-exemple obtenu pendant la preuve (pour M5) | __ (noter le message exact de GNATprove, la cause et la correction) |
+## Resultats (traces dans ../traces/)
+| Element | Windows (Alire : GNAT 14.2, gnatprove 14.1.1, gprbuild 26) | Linux (VM SEED : GNAT 10.5 apt) |
+|---|---|---|
+| Construction | OK (`P1_build_windows.txt`) | OK (`P1_build.txt`) |
+| test_monitor | 54 OK / 0 ECHEC (`P1_test_monitor_windows.txt`) | 54 OK / 0 ECHEC (`P1_test_monitor.txt`) |
+| gnatprove flow | 0 erreur, 0 avertissement (`P1_flow_windows.txt`) | non execute : Alire 2.x exige glibc >= 2.34, la VM (Ubuntu 20.04) a 2.31 |
+| gnatprove prove --level=2 | Total 148 : 62 flow + 86 prouveurs (CVC5 96 %, Trivial 3 %, Alt-Ergo 1 %), 0 non prouve, 0 pragma Assume; 44 s avec -f (`P1_prove_windows.txt`) | idem (pas de gnatprove) |
+
+### Messages d'outils reellement obtenus et corrections
+1. **Flow** (`P1_flow_windows_v1_avertissement.txt`) : `monitor.ads:65:21: warning: unused initial value of "M"`.
+   Cause : `Reset` etait `in out` mais n'a pas besoin de lire l'ancien etat. Correction : mode `out`
+   (Reset remet l'etat sur depuis n'importe quel etat). Relance : 0 avertissement.
+2. **Compilation GNAT 10.5 (VM)** : `prefix of attribute "Old" that is potentially unevaluated must denote an entity`
+   (`'Old` sous `and then`/`if` dans les postconditions de `Append` et `Submit`). Correction :
+   `pragma Unevaluated_Use_Of_Old (Allow)` dans `audit_log.ads` et `monitor.ads`; legitime car les prefixes
+   (`Count`, `Lost`, `Total`, `Audit_Saturated`, `Audit_Total`) sont des fonctions sans precondition.
+3. **Compilation** : `operator for type "Status_Type" ... is not directly visible`. Correction : `use type`.
+4. Aucun contre-exemple de prouveur n'est apparu sur M1-M3 (100 % au premier passage valide). Le
+   contre-exemple exige par M5 viendra de la partie 2 (M4/M5).
+
+### Ecarts d'outillage (pour M8)
+- Sous Windows, gnatprove lance depuis Git Bash (msys) ou avec `-j0` n'appelle aucun prouveur
+  (rapport a 0-1 % sans message d'erreur) : utiliser PowerShell (`run_p1.ps1`) et `-j1`.
+- gnatprove 16.2 (Alire) sous Windows : `cannot locate file system.ads`; gnatprove 14.1.1 fonctionne.

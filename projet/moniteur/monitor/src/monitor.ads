@@ -60,9 +60,10 @@ is
                and then Audit_Total (M) = 0 and then Audit_Lost (M) = 0
                and then not Audit_Overflowed (M);
 
-   --  Retour a l'etat sur (meme effet qu'Initialize). Reserve a l'appelant
+   --  Retour a l'etat sur depuis n'importe quel etat (mode out : l'ancien
+   --  etat n'est pas lu, cf. flow). Reserve a l'appelant
    --  de confiance : aucune requete client ne peut effacer le journal.
-   procedure Reset (M : in out Monitor_State)
+   procedure Reset (M : out Monitor_State)
    with
      Global => null,
      Post   => Is_Safe (M) and then Audit_Count (M) = 0

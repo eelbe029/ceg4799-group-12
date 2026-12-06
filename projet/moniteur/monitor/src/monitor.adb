@@ -15,7 +15,7 @@ is
       Audit_Log.Clear (M.Log);
    end Initialize;
 
-   procedure Reset (M : in out Monitor_State) is
+   procedure Reset (M : out Monitor_State) is
    begin
       M.Initialized := True;
       Audit_Log.Clear (M.Log);
