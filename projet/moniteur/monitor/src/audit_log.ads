@@ -20,6 +20,11 @@ with Monitor_Types; use Monitor_Types;
 package Audit_Log
   with SPARK_Mode => On
 is
+   --  Les 'Old des postconditions sont sous "and then"/"if" : on demande
+   --  leur evaluation inconditionnelle a l'entree (RM 6.1.1(27/3)); les
+   --  prefixes sont des fonctions totales (sans precondition).
+   pragma Unevaluated_Use_Of_Old (Allow);
+
    Capacity : constant := 256;
 
    subtype Count_Type is Natural range 0 .. Capacity;

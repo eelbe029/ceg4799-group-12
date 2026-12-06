@@ -27,6 +27,11 @@ with Input_Validator;
 package Monitor
   with SPARK_Mode => On
 is
+   --  Les 'Old des postconditions sont sous "and then"/"if" : on demande
+   --  leur evaluation inconditionnelle a l'entree (RM 6.1.1(27/3)); les
+   --  prefixes sont des fonctions totales (sans precondition).
+   pragma Unevaluated_Use_Of_Old (Allow);
+
    Max_Raw : constant := Input_Validator.Max_Raw_Length;
 
    type Monitor_State is limited private;
