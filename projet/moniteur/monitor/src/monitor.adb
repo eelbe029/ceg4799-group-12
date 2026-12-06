@@ -7,6 +7,7 @@ with Request_Parser;
 package body Monitor
   with SPARK_Mode => On
 is
+   use type Input_Validator.Status_Type;
 
    procedure Initialize (M : out Monitor_State) is
    begin
