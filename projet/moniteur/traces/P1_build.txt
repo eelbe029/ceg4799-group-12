@@ -1,0 +1,11 @@
+# 2026-12-06T17:54:38-05:00  GNAT 10.5.0
+$ gprbuild -P monitor.gpr
+Compile
+   [Ada]          test_monitor.adb
+   [Ada]          monitor.adb
+Bind
+   [gprbind]      test_monitor.bexch
+   [Ada]          test_monitor.ali
+Link
+   [link]         test_monitor.adb
+[code de sortie : 0]
