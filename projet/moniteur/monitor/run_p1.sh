@@ -11,13 +11,16 @@ mkdir -p "$T"
 cd "$HERE"
 WHAT="${1:-all}"
 
-for tool in gprbuild gnatprove; do
-  command -v "$tool" >/dev/null || { echo "$tool absent du PATH (voir notes/P1_M1_M3_moniteur.md ou demander a Claude)"; exit 1; }
+# test : gprbuild seulement; flow/prove : gnatprove en plus
+need="gprbuild"; [ "$WHAT" = test ] || need="gprbuild gnatprove"
+for tool in $need; do
+  command -v "$tool" >/dev/null || { echo "$tool absent du PATH (voir notes/P1_M1_M3_moniteur.md)"; exit 1; }
 done
+VERS="$( (command -v gnatprove >/dev/null && gnatprove --version || gnat --version) 2>&1 | head -1)"
 
 step() {  # $1 = trace, reste = commande
   local f="$T/$1"; shift
-  { echo "# $(date -Is)  $(gnatprove --version 2>&1 | head -1)"; echo "\$ $*"; "$@"; echo "[code de sortie : $?]"; } 2>&1 | tee "$f"
+  { echo "# $(date -Is)  $VERS"; echo "\$ $*"; "$@"; echo "[code de sortie : $?]"; } 2>&1 | tee "$f"
 }
 
 case "$WHAT" in
