@@ -9,15 +9,13 @@
 --  Etat masque derriere un type prive limite, initialisation explicite
 --  (Initialize) : plusieurs instances independantes peuvent coexister (M6).
 --
---  Proprietes prouvees (postcondition de Submit) :
+--  Proprietes du contrat de Submit :
 --    M1  une requete invalide n'est jamais autorisee;
 --    M2  une requete autorisee est dans la liste blanche, permise pour le
 --        role, et autorisee par la politique R7 si c'est une ouverture;
 --    M3  chaque decision est consignee avec son client, son role, sa
---        decision, sa cause et son horodatage (tracabilite d'audit).
---
---  Partie 2 : la limite de debit (M4) s'insere au debut de Submit (voir le
---  repere « M4 » dans le corps); la cause Rate_Limit existe deja.
+--        decision, sa cause et son horodatage;
+--    M4  une requete depassant la limite est refusee avec Rate_Limit.
 
 with Decision_Function; use Decision_Function;
 with Monitor_Types;     use Monitor_Types;
@@ -27,16 +25,12 @@ with Input_Validator;
 package Monitor
   with SPARK_Mode => On
 is
-   --  Les 'Old des postconditions sont sous "and then"/"if" : on demande
-   --  leur evaluation inconditionnelle a l'entree (RM 6.1.1(27/3)); les
-   --  prefixes sont des fonctions totales (sans precondition).
    pragma Unevaluated_Use_Of_Old (Allow);
 
    Max_Raw : constant := Input_Validator.Max_Raw_Length;
 
    type Monitor_State is limited private;
 
-   --  Etat sur : initialise explicitement, invariants de la file tenus.
    function Is_Safe (M : Monitor_State) return Boolean;
 
    function Audit_Count      (M : Monitor_State) return Audit_Log.Count_Type;
@@ -45,14 +39,20 @@ is
    function Audit_Overflowed (M : Monitor_State) return Boolean;
    function Audit_Saturated  (M : Monitor_State) return Boolean;
 
-   function Audit_Get (M : Monitor_State; I : Audit_Log.Slot_Index) return Audit_Entry
+   --  Vrai si le client a deja atteint 10 requetes dans sa fenetre actuelle.
+   function Rate_Exceeded
+     (M      : Monitor_State;
+      Client : Client_Id;
+      Now_Ms : Time_Ms) return Boolean
+   with Global => null;
+
+   function Audit_Get
+     (M : Monitor_State; I : Audit_Log.Slot_Index) return Audit_Entry
    with Pre => I < Audit_Count (M);
 
    function Last_Entry (M : Monitor_State) return Audit_Entry
    with Pre => Audit_Count (M) > 0;
 
-   --  Initialisation explicite : politique chargee (fonction Decide de R7,
-   --  sans etat), journal vide.
    procedure Initialize (M : out Monitor_State)
    with
      Global => null,
@@ -60,9 +60,6 @@ is
                and then Audit_Total (M) = 0 and then Audit_Lost (M) = 0
                and then not Audit_Overflowed (M);
 
-   --  Retour a l'etat sur depuis n'importe quel etat (mode out : l'ancien
-   --  etat n'est pas lu, cf. flow). Reserve a l'appelant
-   --  de confiance : aucune requete client ne peut effacer le journal.
    procedure Reset (M : out Monitor_State)
    with
      Global => null,
@@ -80,7 +77,8 @@ is
       Reason : out Reason_Kind)
    with
      Global => null,
-     Pre    => Is_Safe (M) and then Raw'First = 1 and then Raw'Length <= Max_Raw,
+     Pre    => Is_Safe (M) and then Raw'First = 1
+               and then Raw'Length <= Max_Raw,
      Post   =>
        Is_Safe (M)
        and then (Result = Allow) = (Reason = Ok)
@@ -96,17 +94,21 @@ is
                    and then (if Last_Entry (M).Cmd = Cmd_Ouvrir then
                                Is_Authorized (Last_Entry (M).Req)))
 
-       --  M3 : tracabilite d'audit. Journal sature : refus explicite
-       --  (Audit_Full), jamais une autorisation non consignee.
+       --  M4 : Rate_Limit est retourne exactement quand la limite est atteinte.
+       and then (if not Audit_Saturated (M)'Old then
+                   ((Reason = Rate_Limit) =
+                      Rate_Exceeded (M, Client, Now_Ms)'Old))
+
+       --  M3 : tracabilite d'audit; si le journal est sature, refus explicite.
        and then (if Audit_Saturated (M)'Old then
                    Result = Deny and then Reason = Audit_Full
                    and then Audit_Total (M) = Audit_Total (M)'Old
                  else
                    Audit_Total (M) = Audit_Total (M)'Old + 1
                    and then Audit_Count (M) > 0
-                   and then Last_Entry (M).Seq    = Audit_Total (M)
+                   and then Last_Entry (M).Seq = Audit_Total (M)
                    and then Last_Entry (M).Client = Client
-                   and then Last_Entry (M).Role   = Role
+                   and then Last_Entry (M).Role = Role
                    and then Last_Entry (M).Result = Result
                    and then Last_Entry (M).Reason = Reason
                    and then Last_Entry (M).Now_Ms = Now_Ms);
@@ -130,22 +132,36 @@ private
       Log         : Audit_Log.Log_Type;
    end record;
 
+   function Rate_Exceeded
+     (M      : Monitor_State;
+      Client : Client_Id;
+      Now_Ms : Time_Ms) return Boolean is
+     (M.Rates (Client).Active
+      and then M.Rates (Client).Requests = Rate_Count'Last
+      and then not
+        (Now_Ms >= M.Rates (Client).Window_Start
+         and then Now_Ms - M.Rates (Client).Window_Start >= 1_000));
 
    function Is_Safe (M : Monitor_State) return Boolean is
      (M.Initialized and then Audit_Log.Valid (M.Log));
 
-   function Audit_Count      (M : Monitor_State) return Audit_Log.Count_Type is
+   function Audit_Count (M : Monitor_State) return Audit_Log.Count_Type is
      (Audit_Log.Count (M.Log));
-   function Audit_Lost       (M : Monitor_State) return Audit_Log.Counter is
+
+   function Audit_Lost (M : Monitor_State) return Audit_Log.Counter is
      (Audit_Log.Lost (M.Log));
-   function Audit_Total      (M : Monitor_State) return Audit_Log.Counter is
+
+   function Audit_Total (M : Monitor_State) return Audit_Log.Counter is
      (Audit_Log.Total (M.Log));
+
    function Audit_Overflowed (M : Monitor_State) return Boolean is
      (Audit_Log.Overflowed (M.Log));
-   function Audit_Saturated  (M : Monitor_State) return Boolean is
+
+   function Audit_Saturated (M : Monitor_State) return Boolean is
      (Audit_Log.Is_Saturated (M.Log));
 
-   function Audit_Get (M : Monitor_State; I : Audit_Log.Slot_Index) return Audit_Entry is
+   function Audit_Get
+     (M : Monitor_State; I : Audit_Log.Slot_Index) return Audit_Entry is
      (Audit_Log.Get (M.Log, I));
 
    function Last_Entry (M : Monitor_State) return Audit_Entry is
