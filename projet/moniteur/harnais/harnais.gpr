@@ -18,10 +18,11 @@ project Harnais is
    for Object_Dir use "obj";
    for Exec_Dir use "bin";
    for Create_Missing_Dirs use "True";
-   for Main use ("harness.c");
+   for Main use ("harness.c", "m6_compare.c");
 
    package Builder is
       for Executable ("harness.c") use "harness";
+        for Executable ("m6_compare.c") use "m6_compare";
    end Builder;
 
    package Compiler is
