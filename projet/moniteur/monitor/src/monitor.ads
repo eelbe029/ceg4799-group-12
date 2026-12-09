@@ -113,10 +113,23 @@ is
 
 private
 
+   subtype Rate_Count is Natural range 0 .. 10;
+
+   type Rate_State is record
+      Active       : Boolean := False;
+      Window_Start : Time_Ms := 0;
+      Requests     : Rate_Count := 0;
+   end record;
+
+   type Rate_Table is array (Client_Id) of Rate_State;
+
    type Monitor_State is limited record
       Initialized : Boolean := False;
+      Rates       : Rate_Table :=
+        (others => (Active => False, Window_Start => 0, Requests => 0));
       Log         : Audit_Log.Log_Type;
    end record;
+
 
    function Is_Safe (M : Monitor_State) return Boolean is
      (M.Initialized and then Audit_Log.Valid (M.Log));
