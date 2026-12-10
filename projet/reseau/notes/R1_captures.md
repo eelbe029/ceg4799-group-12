@@ -10,9 +10,9 @@ T1 pour le dossier du 9 dec., pas pour la demo) : `captures/img/R1_*.png`.
 
 | Capture | Filtre BPF | Type de filtre | Couche | Champs d'en-tete lus (attendu) | Ce que la capture montre (a constater) |
 |---|---|---|---|---|---|
-| `R1_proto_icmp.pcap` | `icmp` | protocole | 3 (IP/ICMP) | IP src/dst, TTL (decremente par le routeur), ICMP type 8/0, id, seq | Seuls les echo request/reply; aucun paquet TCP alors que du telnet circulait. Nb paquets : __ |
-| `R1_hote_host1.pcap` | `host 192.168.60.5` | hote | 3 | IP src ou dst = .60.5; proto (ICMP et TCP melanges) | Tout le trafic de host1, rien de host2. Nb paquets : __ |
-| `R1_sousres_int.pcap` | `net 192.168.60.0/24 and not icmp` | sous-reseau | 3-4 | IP src/dst dans .60.0/24; TCP sport/dport 23, drapeaux S, SA, A | Seul le TCP du reseau interne; poignee de main a trois temps visible. Nb paquets : __ |
+| `R1_proto_icmp.pcap` | `icmp` | protocole | 3 (IP/ICMP) | IP src/dst, TTL (decremente par le routeur), ICMP type 8/0, id, seq | Seuls les echo request/reply; aucun paquet TCP alors que du telnet circulait. Nb paquets : 16 |
+| `R1_hote_host1.pcap` | `host 192.168.60.5` | hote | 3 | IP src ou dst = .60.5; proto (ICMP et TCP melanges) | Tout le trafic de host1, rien de host2. Nb paquets : 18 |
+| `R1_sousres_int.pcap` | `net 192.168.60.0/24 and not icmp` | sous-reseau | 3-4 | IP src/dst dans .60.0/24; TCP sport/dport 23, drapeaux S, SA, A | Seul le TCP du reseau interne; poignee de main a trois temps visible. Nb paquets : 15 |
 
 ## Verification « seul le trafic vise »
 Faite par le script (`traces/R1_verification.txt`) : nombre de paquets hors

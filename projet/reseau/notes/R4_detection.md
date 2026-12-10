@@ -18,7 +18,7 @@ alert tcp any any -> $HOME_NET 23 (msg:"R4 SYN flood vers telnet (seuil 20 SYN/s
 ## Signature ou anomalie?
 **Anomalie (seuil de debit).** Aucun contenu ne distingue un SYN malveillant d'un
 SYN legitime; seul le volume est anormal. On compare a un profil « normal »
-(capture temoin : __ SYN/s au maximum).
+(capture temoin `R3_normal.pcap` : 1 SYN/s au maximum, voir `R3_investigation.md`).
 
 ## Resultat (`traces/T3_snort.txt`, Snort 2.9.7.0, 28 nov. 2026 16 h 27)
 | Capture | Alertes sid 1000401 | Attendu | Verdict |
