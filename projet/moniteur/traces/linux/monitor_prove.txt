@@ -1,0 +1,129 @@
+$ gnatprove -P /home/seed/Desktop/ceg4799-group-12/projet/moniteur/monitor/monitor.gpr --mode=prove --level=2 --report=all -j0
+Phase 1 of 2: generation of Global contracts ...
+Phase 2 of 2: flow analysis and proof ...
+decision_function.ads:78:09: info: data dependencies proved
+decision_function.ads:84:09: info: data dependencies proved
+decision_function.ads:94:09: info: data dependencies proved
+decision_function.ads:114:06: info: data dependencies proved
+decision_function.ads:115:16: info: postcondition proved
+monitor_types.ads:44:09: info: data dependencies proved
+monitor_types.ads:72:09: info: data dependencies proved
+monitor.adb:37:07: info: initialization of "Buf" proved
+monitor.adb:38:07: info: initialization of "Len" proved
+monitor.adb:39:07: info: initialization of "Status" proved
+monitor.adb:65:44: info: range check proved
+monitor.adb:76:25: info: precondition proved
+monitor.adb:83:27: info: precondition proved
+monitor.adb:83:35: info: range check proved
+monitor.adb:108:16: info: precondition proved
+monitor.ads:47:09: info: data dependencies proved
+monitor.ads:56:26: info: initialization of "M" proved
+monitor.ads:58:06: info: data dependencies proved
+monitor.ads:59:16: info: postcondition proved
+monitor.ads:63:21: info: initialization of "M" proved
+monitor.ads:65:06: info: data dependencies proved
+monitor.ads:66:16: info: postcondition proved
+monitor.ads:76:07: info: initialization of "Result" proved
+monitor.ads:77:07: info: initialization of "Reason" proved
+monitor.ads:79:06: info: data dependencies proved
+monitor.ads:83:08: info: postcondition proved
+monitor.ads:92:29: info: precondition proved
+monitor.ads:93:46: info: precondition proved
+monitor.ads:94:33: info: precondition proved
+monitor.ads:95:47: info: precondition proved
+monitor.ads:107:58: info: overflow check proved
+monitor.ads:109:29: info: precondition proved
+monitor.ads:110:29: info: precondition proved
+monitor.ads:111:29: info: precondition proved
+monitor.ads:112:29: info: precondition proved
+monitor.ads:113:29: info: precondition proved
+monitor.ads:114:29: info: precondition proved
+monitor.ads:165:16: info: precondition proved
+monitor.ads:168:16: info: precondition proved
+audit_log.adb:20:26: info: overflow check proved
+audit_log.adb:26:33: info: range check proved
+audit_log.adb:27:25: info: range check proved
+audit_log.adb:33:65: info: range check proved
+audit_log.adb:34:26: info: overflow check proved
+audit_log.adb:39:13: info: assertion proved
+audit_log.adb:41:25: info: assertion proved
+audit_log.adb:44:22: info: overflow check proved
+audit_log.ads:55:21: info: initialization of "L" proved
+audit_log.ads:57:06: info: data dependencies proved
+audit_log.ads:58:16: info: postcondition proved
+audit_log.ads:65:06: info: data dependencies proved
+audit_log.ads:67:16: info: postcondition proved
+audit_log.ads:68:51: info: overflow check proved
+audit_log.ads:71:74: info: overflow check proved
+audit_log.ads:75:25: info: precondition proved
+audit_log.ads:76:39: info: precondition proved
+audit_log.ads:93:34: info: range check proved
+audit_log.ads:93:49: info: range check proved
+audit_log.ads:94:09: info: data dependencies proved
+audit_log.ads:103:29: info: overflow check proved
+audit_log.ads:104:30: info: overflow check proved
+audit_log.ads:106:41: info: range check proved
+audit_log.ads:106:57: info: overflow check proved
+audit_log.ads:106:61: info: overflow check proved
+audit_log.ads:112:35: info: range check proved
+request_parser.adb:15:40: info: range check proved
+request_parser.adb:16:07: info: initialization of "Src" proved
+request_parser.adb:16:12: info: initialization of "Dst" proved
+request_parser.adb:17:07: info: initialization of "Proto" proved
+request_parser.adb:18:07: info: initialization of "State" proved
+request_parser.adb:19:07: info: initialization of "P" proved
+request_parser.adb:20:07: info: initialization of "Port_Last" proved
+request_parser.adb:38:36: info: range check proved
+request_parser.adb:43:13: info: index check proved
+request_parser.adb:43:34: info: index check proved
+request_parser.adb:46:15: info: index check proved
+request_parser.adb:51:15: info: index check proved
+request_parser.adb:58:10: info: range check proved
+request_parser.adb:58:43: info: index check proved
+request_parser.adb:61:13: info: range check proved
+request_parser.adb:61:46: info: index check proved
+request_parser.adb:64:13: info: range check proved
+request_parser.adb:64:47: info: index check proved
+request_parser.adb:72:15: info: index check proved
+request_parser.adb:74:13: info: range check proved
+request_parser.adb:76:13: info: range check proved
+request_parser.adb:78:13: info: range check proved
+request_parser.adb:85:22: info: range check proved
+request_parser.adb:89:13: info: index check proved
+request_parser.adb:94:16: info: index check proved
+request_parser.adb:97:17: info: overflow check proved
+request_parser.adb:97:22: info: overflow check proved
+request_parser.adb:97:22: info: range check proved
+request_parser.adb:97:43: info: index check proved
+request_parser.adb:98:33: info: loop invariant initialization proved
+request_parser.adb:98:33: info: loop invariant preservation proved
+request_parser.adb:98:46: info: overflow check proved
+request_parser.adb:98:50: info: overflow check proved
+request_parser.adb:98:50: info: range check proved
+request_parser.adb:109:30: info: range check proved
+request_parser.ads:39:09: info: data dependencies proved
+request_parser.ads:41:33: info: initialization of "Result" proved
+request_parser.ads:43:06: info: data dependencies proved
+request_parser.ads:46:08: info: postcondition proved
+request_parser.ads:53:25: info: range check proved
+input_validator.adb:33:21: info: index check proved
+input_validator.adb:35:16: info: loop invariant initialization proved
+input_validator.adb:35:16: info: loop invariant preservation proved
+input_validator.adb:35:47: info: index check proved
+input_validator.adb:35:59: info: index check proved
+input_validator.adb:38:25: info: range check proved
+input_validator.ads:62:34: info: index check proved
+input_validator.ads:63:09: info: data dependencies proved
+input_validator.ads:68:09: info: data dependencies proved
+input_validator.ads:86:07: info: initialization of "Buffer" proved
+input_validator.ads:87:07: info: initialization of "Length" proved
+input_validator.ads:88:07: info: initialization of "Status" proved
+input_validator.ads:90:06: info: data dependencies proved
+input_validator.ads:91:06: info: flow dependencies proved
+input_validator.ads:96:08: info: postcondition proved
+input_validator.ads:100:30: info: range check proved
+input_validator.ads:102:36: info: index check proved
+input_validator.ads:102:48: info: index check proved
+input_validator.ads:103:45: info: index check proved
+Summary logged in /home/seed/Desktop/ceg4799-group-12/projet/moniteur/monitor/obj/gnatprove/gnatprove.out
+[code de sortie : 0]

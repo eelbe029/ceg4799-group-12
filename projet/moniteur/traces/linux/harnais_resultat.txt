@@ -1,0 +1,5 @@
+== etat_sur : 7 PASS, 0 FAIL, 0 WARN   -> traces/linux/etat_sur.txt
+== valides : 14 PASS, 0 FAIL, 0 WARN   -> traces/linux/valides.txt
+== corpus : 130 PASS, 0 FAIL, 0 WARN   -> traces/linux/corpus.txt
+== saturation : 10 PASS, 0 FAIL, 0 WARN   -> traces/linux/saturation.txt
+RESULTAT GLOBAL : PASS

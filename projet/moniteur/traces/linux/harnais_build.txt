@@ -1,0 +1,4 @@
+$ gprbuild -P /home/seed/Desktop/ceg4799-group-12/projet/moniteur/harnais/harnais.gpr
+gprbuild: "harness" up to date
+gprbuild: "m6_compare" up to date
+[code de sortie : 0]

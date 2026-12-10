@@ -1,0 +1,27 @@
+# 2026-12-09T19:42:16  Linux 5.4.0-54-generic  python 3.8.5
+# $ python3 run_harness.py --suite <suite>   (harnais : harness)
+# suite : etat_sur
+> INIT
+< OK safe=1 count=0 lost=0 total=0 overflow=0
+[PASS] INIT : etat sur (safe=1)
+[PASS] INIT : journal vide (count=0, total=0)
+[PASS] INIT : aucun debordement, aucune perte
+> SUBMIT 1 0 1150 6f75767269722e412e422e7463702e38302e6e6577
+< RESULT ALLOW OK count=1 lost=0 total=1 last=1/ALLOW/OK
+> SUBMIT 1 0 1300 6f75767269722e412e422e7463702e38302e6e6577
+< RESULT ALLOW OK count=2 lost=0 total=2 last=2/ALLOW/OK
+> SUBMIT 1 0 1450 6f75767269722e412e422e7463702e38302e6e6577
+< RESULT ALLOW OK count=3 lost=0 total=3 last=3/ALLOW/OK
+> SUBMIT 1 0 1600 3b20726d202d7266202f
+< RESULT DENY INVALID_INPUT count=4 lost=0 total=4 last=4/DENY/INVALID_INPUT
+> STATE
+< STATE safe=1 count=4 lost=0 total=4 overflow=0
+[PASS] 4 decisions consignees avant reinitialisation (count=4)
+> RESET
+< OK safe=1 count=0 lost=0 total=0 overflow=0
+[PASS] RESET : retour a l'etat sur
+[PASS] RESET : journal vide
+> SUBMIT 1 0 1750 6f75767269722e412e422e7463702e38302e6e6577
+< RESULT ALLOW OK count=1 lost=0 total=1 last=1/ALLOW/OK
+[PASS] apres RESET : la politique est toujours chargee (requete P2 autorisee)
+== etat_sur : 7 PASS, 0 FAIL, 0 WARN

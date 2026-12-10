@@ -1,0 +1,7 @@
+# 2026-12-09T19:40:37-05:00
+Ubuntu 20.04.1 LTS Linux 5.4.0-54-generic x86_64
+GNAT 10.5.0
+GPRBUILD Community 2019 (20190517) (x86_64-pc-linux-gnu)
+0.0w / Why3 for gnatprove version 1.5.0+git
+gcc (Ubuntu 9.4.0-1ubuntu1~20.04.2) 9.4.0
+Python 3.8.5

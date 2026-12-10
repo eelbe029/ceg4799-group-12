@@ -1,0 +1,9 @@
+$ gnatprove -P /home/seed/Desktop/ceg4799-group-12/projet/moniteur/decision/decision.gpr --mode=flow --report=all -j0
+Phase 1 of 2: generation of Global contracts ...
+Phase 2 of 2: analysis of data and information flow ...
+decision_function.ads:78:09: info: data dependencies proved
+decision_function.ads:84:09: info: data dependencies proved
+decision_function.ads:94:09: info: data dependencies proved
+decision_function.ads:114:06: info: data dependencies proved
+Summary logged in /home/seed/Desktop/ceg4799-group-12/projet/moniteur/decision/obj/gnatprove/gnatprove.out
+[code de sortie : 0]

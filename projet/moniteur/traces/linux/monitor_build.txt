@@ -1,0 +1,3 @@
+$ gprbuild -P /home/seed/Desktop/ceg4799-group-12/projet/moniteur/monitor/monitor.gpr
+gprbuild: "test_monitor" up to date
+[code de sortie : 0]

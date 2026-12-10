@@ -1,0 +1,44 @@
+# 2026-12-09T19:42:16  Linux 5.4.0-54-generic  python 3.8.5
+# $ python3 run_harness.py --suite <suite>   (harnais : harness)
+# suite : valides
+> INIT
+< OK safe=1 count=0 lost=0 total=0 overflow=0
+> SUBMIT 10 0 1150 6f75767269722e412e422e7463702e38302e6e6577
+< RESULT ALLOW OK count=1 lost=0 total=1 last=1/ALLOW/OK
+[PASS] operateur : nouvelle connexion HTTP A -> B (P2) -> ALLOW OK
+[PASS]   entree d'audit no 1 = ALLOW/OK (last=1/ALLOW/OK)
+> SUBMIT 10 0 1300 6f75767269722e422e412e7463702e38302e657374
+< RESULT ALLOW OK count=2 lost=0 total=2 last=2/ALLOW/OK
+[PASS] operateur : retour d'une session etablie (P3) -> ALLOW OK
+[PASS]   entree d'audit no 2 = ALLOW/OK (last=2/ALLOW/OK)
+> SUBMIT 10 0 1450 65746174
+< RESULT ALLOW OK count=3 lost=0 total=3 last=3/ALLOW/OK
+[PASS] operateur : lecture de l'etat -> ALLOW OK
+[PASS]   entree d'audit no 3 = ALLOW/OK (last=3/ALLOW/OK)
+> SUBMIT 11 1 1600 65746174
+< RESULT ALLOW OK count=4 lost=0 total=4 last=4/ALLOW/OK
+[PASS] auditeur : lecture de l'etat -> ALLOW OK
+[PASS]   entree d'audit no 4 = ALLOW/OK (last=4/ALLOW/OK)
+> SUBMIT 11 1 1750 6a6f75726e616c
+< RESULT ALLOW OK count=5 lost=0 total=5 last=5/ALLOW/OK
+[PASS] auditeur : lecture du journal -> ALLOW OK
+[PASS]   entree d'audit no 5 = ALLOW/OK (last=5/ALLOW/OK)
+> SUBMIT 12 2 1900 6f75767269722e412e422e7463702e38302e72656c
+< RESULT ALLOW OK count=6 lost=0 total=6 last=6/ALLOW/OK
+[PASS] admin : flux RELATED (P3) -> ALLOW OK
+[PASS]   entree d'audit no 6 = ALLOW/OK (last=6/ALLOW/OK)
+> SUBMIT 12 2 2050 6a6f75726e616c
+< RESULT ALLOW OK count=7 lost=0 total=7 last=7/ALLOW/OK
+[PASS] admin : lecture du journal -> ALLOW OK
+[PASS]   entree d'audit no 7 = ALLOW/OK (last=7/ALLOW/OK)
+> AUDIT
+< AUDIT safe=1 count=7 lost=0 total=7 overflow=0
+< ENTRY 0 seq=1 client=10 role=0 ALLOW OK t=1150
+< ENTRY 1 seq=2 client=10 role=0 ALLOW OK t=1300
+< ENTRY 2 seq=3 client=10 role=0 ALLOW OK t=1450
+< ENTRY 3 seq=4 client=11 role=1 ALLOW OK t=1600
+< ENTRY 4 seq=5 client=11 role=1 ALLOW OK t=1750
+< ENTRY 5 seq=6 client=12 role=2 ALLOW OK t=1900
+< ENTRY 6 seq=7 client=12 role=2 ALLOW OK t=2050
+< END
+== valides : 14 PASS, 0 FAIL, 0 WARN
