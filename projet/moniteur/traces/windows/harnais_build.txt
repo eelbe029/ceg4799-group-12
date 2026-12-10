@@ -1,0 +1,20 @@
+﻿$ gprbuild -P C:\Users\PC\ceg4799-group-12\projet\moniteur\harnais\harnais.gpr
+Compile
+   [Ada]          test_monitor.adb
+   [Ada]          decision_function.adb
+   [Ada]          request_parser.adb
+   [Ada]          monitor_types.ads
+   [Ada]          monitor.adb
+   [Ada]          input_validator.adb
+   [Ada]          audit_log.adb
+Bind
+   [gprbind]      harness.bexch
+   [Ada]          monitor_c_api.ali -n
+   [gprbind]      m6_compare.bexch
+   [Ada]          monitor_c_api.ali -n
+Link
+   [archive]      libharnais.a
+   [index]        libharnais.a
+   [link]         harness.c
+   [link]         m6_compare.c
+[code de sortie : 0]

@@ -1,0 +1,15 @@
+﻿$ gprbuild -P C:\Users\PC\ceg4799-group-12\projet\moniteur\monitor\monitor.gpr
+Compile
+   [Ada]          test_monitor.adb
+   [Ada]          decision_function.adb
+   [Ada]          monitor.adb
+   [Ada]          monitor_types.ads
+   [Ada]          request_parser.adb
+   [Ada]          audit_log.adb
+   [Ada]          input_validator.adb
+Bind
+   [gprbind]      test_monitor.bexch
+   [Ada]          test_monitor.ali
+Link
+   [link]         test_monitor.adb
+[code de sortie : 0]

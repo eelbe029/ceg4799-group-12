@@ -1,0 +1,33 @@
+﻿$ gnatprove -P C:\Users\PC\ceg4799-group-12\projet\moniteur\decision\decision.gpr --mode=prove --level=2 --report=all -j0 --RTS=C:\gnatprove\libexec\spark\lib\gcc\x86_64-w64-mingw32\16.1.0
+Phase 1 of 3: generation of data representation information ...
+Phase 2 of 3: generation of Global contracts ...
+Phase 3 of 3: flow analysis and proof ...
+ info: implicit aspect Always_Terminates on "Is_New_Http_A_To_B" has been proved, subprogram will terminate
+--> decision_function.ads:72:13
+System.Management.Automation.RemoteException
+ info: data dependencies proved
+--> decision_function.ads:78:09
+System.Management.Automation.RemoteException
+ info: implicit aspect Always_Terminates on "Is_Established_Or_Related" has been proved, subprogram will terminate
+--> decision_function.ads:82:13
+System.Management.Automation.RemoteException
+ info: data dependencies proved
+--> decision_function.ads:84:09
+System.Management.Automation.RemoteException
+ info: implicit aspect Always_Terminates on "Is_Authorized" has been proved, subprogram will terminate
+--> decision_function.ads:92:13
+System.Management.Automation.RemoteException
+ info: data dependencies proved
+--> decision_function.ads:94:09
+System.Management.Automation.RemoteException
+ info: implicit aspect Always_Terminates on "Decide" has been proved, subprogram will terminate
+--> decision_function.ads:112:13
+System.Management.Automation.RemoteException
+ info: data dependencies proved
+--> decision_function.ads:114:06
+System.Management.Automation.RemoteException
+ info: postcondition proved
+--> decision_function.ads:115:16
+Success: all checks proved (9 checks).
+Summary logged in C:\Users\PC\ceg4799-group-12\projet\moniteur\decision\obj\gnatprove\gnatprove.out
+[code de sortie : 0]

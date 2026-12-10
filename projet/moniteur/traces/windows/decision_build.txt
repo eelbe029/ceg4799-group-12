@@ -1,0 +1,7 @@
+﻿$ gprbuild -P C:\Users\PC\ceg4799-group-12\projet\moniteur\decision\decision.gpr
+Bind
+   [gprbind]      test_decision.bexch
+   [Ada]          test_decision.ali
+Link
+   [link]         test_decision.adb
+[code de sortie : 0]

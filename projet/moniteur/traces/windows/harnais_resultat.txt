@@ -1,0 +1,5 @@
+﻿== etat_sur : 7 PASS, 0 FAIL, 0 WARN   -> traces/windows/etat_sur.txt
+== valides : 14 PASS, 0 FAIL, 0 WARN   -> traces/windows/valides.txt
+== corpus : 130 PASS, 0 FAIL, 0 WARN   -> traces/windows/corpus.txt
+== saturation : 10 PASS, 0 FAIL, 0 WARN   -> traces/windows/saturation.txt
+RESULTAT GLOBAL : PASS

@@ -1,0 +1,7 @@
+﻿# 2026-12-09T20:17:44
+Microsoft Windows 10 Pro 10.0.19045.0
+GNAT 16.1.0
+GPRBUILD 26.2 (2026-11-25) (x86_64-w64-mingw32)
+FSF 16.2.0 / Why3 for gnatprove version 1.8.2+git
+gcc.exe (GNAT-FSF-builds) 16.1.0
+Python 3.12.10
