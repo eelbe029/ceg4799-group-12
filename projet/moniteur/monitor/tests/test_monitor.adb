@@ -155,6 +155,35 @@ begin
    Expect (B, 1, Operateur, "ouvrir.A.B.tcp.80.new", Allow, Ok);
    Check (Audit_Total (B) = 1 and then Audit_Total (A) = 300,
           "le journal de B n'affecte pas celui de A");
+   declare
+      Result  : Decision;
+      Reason  : Reason_Kind;
+      N_Limited : Natural := 0;
+      A_Total : constant Natural := Audit_Total (A);
+   begin
+      --  Limiteur : le client 7 epuise son debit sur B (11 requetes, meme fenetre).
+      Clock := Clock + 2_000;
+      for I in 1 .. 11 loop
+         Submit (B, 7, Operateur, "ouvrir.A.B.tcp.80.new", Clock, Result, Reason);
+         if Reason = Rate_Limit then
+            N_Limited := N_Limited + 1;
+         end if;
+      end loop;
+      Check (N_Limited = 1 and then Result = Deny and then Reason = Rate_Limit,
+             "B : client 7, 11e requete de la fenetre -> RATE_LIMIT");
+      Check (Audit_Total (A) = A_Total,
+             "A : journal inchange par les 11 requetes soumises a B");
+      Submit (A, 7, Operateur, "ouvrir.A.B.tcp.80.new", Clock, Result, Reason);
+      Check (Result = Allow and then Reason = Ok,
+             "A : meme client 7, meme instant -> ALLOW (compteur de debit propre a A)");
+      --  Reset de A ne touche pas B.
+      Reset (A);
+      Check (Audit_Total (A) = 0 and then Audit_Total (B) = 12,
+             "Reset (A) : A vide, B garde ses 12 entrees");
+      Submit (B, 7, Operateur, "ouvrir.A.B.tcp.80.new", Clock, Result, Reason);
+      Check (Reason = Rate_Limit,
+             "B : client 7 toujours limite apres Reset (A)");
+   end;
 
    New_Line;
    if Failures = 0 then

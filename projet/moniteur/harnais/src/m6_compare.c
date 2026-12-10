@@ -67,6 +67,51 @@ static void compare_audit(void)
     puts("[PASS] compteurs et entrees d'audit C/Ada identiques");
 }
 
+static M6_State c_inst_a;
+static M6_State c_inst_b;
+
+static void check(int cond, const char *what)
+{
+    printf("%s %s\n", cond ? "[PASS]" : "[FAIL]", what);
+    if (!cond)
+        ++failures;
+}
+
+/* M6 : deux instances C independantes (aucun etat partage). */
+static void two_instances(void)
+{
+    const char *req = "ouvrir.A.B.tcp.80.new";
+    int32_t reason = -1;
+    int32_t result = -1;
+    int limited = 0;
+    int i;
+
+    puts("== M6 : deux instances C independantes ==");
+    m6_init(&c_inst_a);
+    m6_init(&c_inst_b);
+
+    for (i = 0; i < 11; ++i) {
+        result = m6_submit(&c_inst_a, 9, M6_ROLE_OPERATOR, req,
+                           (uint32_t)strlen(req), 5000, &reason);
+        if (reason == M6_REASON_RATE_LIMIT)
+            ++limited;
+    }
+    check(limited == 1 && result == M6_DENY
+          && reason == M6_REASON_RATE_LIMIT,
+          "instance A : client 9, 11e requete -> RATE_LIMIT");
+    check(m6_audit_total(&c_inst_b) == 0,
+          "instance B : journal vide apres les 11 requetes soumises a A");
+
+    result = m6_submit(&c_inst_b, 9, M6_ROLE_OPERATOR, req,
+                       (uint32_t)strlen(req), 5000, &reason);
+    check(result == M6_ALLOW && reason == M6_REASON_OK,
+          "instance B : meme client 9, meme instant -> ALLOW");
+
+    m6_reset(&c_inst_a);
+    check(m6_audit_total(&c_inst_a) == 0 && m6_audit_total(&c_inst_b) == 1,
+          "m6_reset (A) : A vide, B garde son entree");
+}
+
 int main(void)
 {
     uint32_t i;
@@ -101,6 +146,8 @@ int main(void)
     }
 
     compare_audit();
+
+    two_instances();
 
     if (failures == 0)
         puts("RESULTAT : toutes les comparaisons passent");
