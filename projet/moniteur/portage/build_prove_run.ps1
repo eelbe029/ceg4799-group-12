@@ -46,9 +46,15 @@ foreach ($gpr in $ProveGprs) {
     if (-not (Test-Path $path)) { Write-Host "== $gpr absent, saute"; $script:Fail = 1; continue }
     Write-Host "== $name"
     Run-Logged "${name}_build.txt" "gprbuild" @("-P", $path)
-    $t = Measure-Command { Run-Logged "${name}_flow.txt" "gnatprove" @("-P", $path, "--mode=flow", "--report=all", "-j0") }
+    # Sur certaines installations Windows (GNATprove via Alire deplace hors de
+    # son dossier d'extraction d'origine), la decouverte automatique du runtime
+    # echoue ("cannot locate file system.ads"). On pointe explicitement vers le
+    # runtime embarque de GNATprove si la variable d'environnement est definie.
+    $rtsArgs = @()
+    if ($env:GNATPROVE_RTS) { $rtsArgs = @("--RTS=$($env:GNATPROVE_RTS)") }
+    $t = Measure-Command { Run-Logged "${name}_flow.txt" "gnatprove" (@("-P", $path, "--mode=flow", "--report=all", "-j0") + $rtsArgs) }
     $flow[$name] = [math]::Round($t.TotalSeconds, 2)
-    $t = Measure-Command { Run-Logged "${name}_prove.txt" "gnatprove" @("-P", $path, "--mode=prove", "--level=2", "--report=all", "-j0") }
+    $t = Measure-Command { Run-Logged "${name}_prove.txt" "gnatprove" (@("-P", $path, "--mode=prove", "--level=2", "--report=all", "-j0") + $rtsArgs) }
     $prove[$name] = [math]::Round($t.TotalSeconds, 2)
     $report = Join-Path (Split-Path $path) "obj\gnatprove\gnatprove.out"
     $line = if (Test-Path $report) { Select-String -Path $report -Pattern '^Total' | Select-Object -First 1 } else { $null }
