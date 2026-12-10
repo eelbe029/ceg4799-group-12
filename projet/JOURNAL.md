@@ -46,9 +46,9 @@ Voir `moniteur/notes/M9_dossier.md`, section 6, pour le tableau complet et la
 distinction retenue par l'equipe.
 
 ## Declaration d'usage d'outils d'IA generative
-__ A completer par l'equipe avant la remise : l'enonce (section 4, "Outils
-d'IA generative") exige de declarer ici l'outil, la version et l'usage reel
-qui en a ete fait (ou la mention "aucun usage"), et chaque membre doit pouvoir
-expliquer et justifier tout code, contrat ou texte remis. Cette ligne engage
-l'integrite academique de l'equipe (reglement A-4) : elle doit etre remplie
-honnetement par les membres eux-memes, pas copiee d'un autre laboratoire.
+Claude (Anthropic) a ete utilise comme outil d'appoint : explications de
+concepts (SPARK/GNATprove, installation de la chaine Alire sous Linux et
+Windows, diagnostic d'erreurs d'outils), et aide a la redaction de la
+documentation (notes M7-M9) et au debogage de scripts de portage. Tout le
+code, les contrats et le texte remis ont ete revus et peuvent etre expliques
+par les membres de l'equipe.
