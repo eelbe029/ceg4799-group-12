@@ -37,10 +37,13 @@ de conception du coeur).
 
 | Suite | Verifie | Linux | Windows |
 |---|---|---|---|
-| `etat_sur` | init : etat sur, journal vide; reinit -> etat sur, politique toujours chargee | __ | __ |
-| `valides` | une requete autorisee par role, decision ALLOW + entree d'audit ALLOW/OK | __ | __ |
-| `corpus` | 43 entrees : DENY + consignee, cause attendue | __ | __ |
-| `saturation` | 300 decisions : total = conservees + perdues, debordement signale, ordre preserve; 15 req en 140 ms : 10 passent, 5 RATE_LIMIT consignees, autre client et fenetre suivante non penalises | __ | __ |
+| `etat_sur` | init : etat sur, journal vide; reinit -> etat sur, politique toujours chargee | 7 PASS / 0 FAIL / 0 WARN | 7 PASS / 0 FAIL / 0 WARN |
+| `valides` | une requete autorisee par role, decision ALLOW + entree d'audit ALLOW/OK | 14 PASS / 0 FAIL / 0 WARN | 14 PASS / 0 FAIL / 0 WARN |
+| `corpus` | 43 entrees : DENY + consignee, cause attendue | 130 PASS / 0 FAIL / 0 WARN | 130 PASS / 0 FAIL / 0 WARN |
+| `saturation` | 300 decisions : total = conservees + perdues, debordement signale, ordre preserve; 15 req en 140 ms : 10 passent, 5 RATE_LIMIT consignees, autre client et fenetre suivante non penalises | 10 PASS / 0 FAIL / 0 WARN | 10 PASS / 0 FAIL / 0 WARN |
+
+Resultat global des 4 suites : **PASS** sous Linux et sous Windows (161/161 verifications
+individuelles, 0 FAIL, 0 WARN, sur les deux systemes - voir `traces/<os>/harnais_resultat.txt`).
 
 Traces : `traces/linux/<suite>.txt`, `traces/windows/<suite>.txt` (chaque ligne
 `>` = commande envoyee, `<` = reponse du composant, `[PASS]/[FAIL]/[WARN]` = verdict).
